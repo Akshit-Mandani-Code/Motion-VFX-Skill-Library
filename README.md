@@ -8,6 +8,7 @@ A source-audited capability library for AI agents producing professional video: 
 - [Project scope](docs/PROJECT_SCOPE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Automatic agent skill selection](docs/AGENT_AUTOPILOT.md)
+- [Machine-readable selector CLI](docs/SELECTOR_USAGE.md) — infer requirements from a brief and generate a ranked JSON plan.
 - [Agent entry instructions](AGENTS.md)
 - [Research methodology](docs/RESEARCH_METHODOLOGY.md)
 - [Capability taxonomy](docs/TAXONOMY.md)
@@ -19,7 +20,6 @@ A source-audited capability library for AI agents producing professional video: 
 - [Current status](STATUS.md)
 - [Contributing](CONTRIBUTING.md)
 
-- [Machine-readable selector CLI](docs/SELECTOR_USAGE.md) — infer requirements from a brief and generate a ranked JSON plan.
 
 ## Coverage
 Official HyperFrames skills/docs/registry; community skills; motion graphics and typography; VFX and compositing; transitions; 2D/3D and procedural animation; shaders; audio-reactive graphics; editing, rendering, and QA.
