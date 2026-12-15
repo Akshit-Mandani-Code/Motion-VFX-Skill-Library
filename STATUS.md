@@ -16,7 +16,7 @@ Initialized: 2026-12-15.
 - OpenCV: upstream repository/license inspected; module and codec dependency audit pending.
 - FFmpeg: official license guidance inspected; binary/build configuration and codec audit pending.
 - Three.js: upstream README and MIT license inspected; WebGPU/WebGL examples and addon audit pending.
-- GSAP: candidate recorded; current license/plugin terms still need primary-source audit.
+- GSAP: official Standard No Charge License inspected; commercial use is permitted subject to restrictions, including a restriction on competing visual no-code animation builders. The browser example pins GSAP 3.15.1.
 - WebGL/WebGPU: candidate records exist; browser/device compatibility matrix still needed.
 - Community skill repositories: detailed audits pending.
 
