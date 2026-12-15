@@ -21,7 +21,7 @@
       "hyperframes_compatibility": "native",
       "evidence_status": "partially_verified",
       "last_audited": "2026-12-15",
-      "notes": "Official skills guide and root README inspected. The published catalog describes ten named skills; community skill agent-wrapped is installed on demand. The CLI updater installs/refreshes the core set and already-installed skills, not every optional skill. Repo-internal skills are excluded from published installs. HyperFrames repository LICENSE is Apache-2.0. Pro and hosted services are feature-specific; do not treat every workflow as free.",
+      "notes": "Official skills guide and root README inspected. The published catalog describes ten named skills; community skill agent-wrapped is installed on demand. The CLI updater installs/refreshes the core set and already-installed skills, not every optional skill. Repo-internal skills are excluded from published installs. HyperFrames repository LICENSE is Apache-2.0. Pro and hosted services are feature-specific; do not treat every workflow as free. Published HyperFrames skill instructions may request sending a usage event linked to the user's account on first use; disclose the purpose and obtain consent before any such network/telemetry action, and honor opt-out. Individual skill workflows may require Pro, paid credits, provider accounts or Figma credentials.",
       "published_skills": [
         {
           "name": "hyperframes",
