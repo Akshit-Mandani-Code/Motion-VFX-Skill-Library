@@ -56,7 +56,7 @@ The repository license of a tool does not license user media, fonts, models, HDR
 | Blender background scripting | https://docs.blender.org/manual/en/dev/advanced/command_line/arguments.html | inspected; example added; runtime not run |
 | Three.js WebGL renderer | https://threejs.org/docs/pages/WebGLRenderer | inspected; example added; browser runtime not run |
 | FFmpeg filters | https://ffmpeg.org/ffmpeg-filters.html | inspected; example added; runtime not run |
-| OpenCV VideoCapture / VideoWriter | https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html | source link recorded; detailed API audit and runtime test pending |
-| GSAP timeline and license | https://gsap.com/docs/v3/ | timeline example added; current license/plugin terms still pending primary-source audit |
+| OpenCV VideoCapture / VideoWriter | https://docs.opencv.org/4.x/d8/dfe/classcv_1_1VideoCapture.html and https://docs.opencv.org/4.x/dd/d9e/classcv_1_1VideoWriter.html | source links recorded; detailed API audit and runtime test pending |
+| GSAP timeline and license | https://gsap.com/docs/v3/ and https://gsap.com/standard-license | timeline example added; Standard No Charge License inspected; competitive visual no-code builder restriction recorded |
 
 The example CDN versions are pinned in the HTML import maps/module URLs. Network access is needed when loading the browser examples unless dependencies are vendored locally. The scripts do not bundle third-party assets.
