@@ -37,6 +37,11 @@ class DependencyPlannerTests(unittest.TestCase):
         self.assertIn("selected_prerequisites", report)
         self.assertEqual(report["agent_target"], "codex")
 
+    def test_unknown_components_are_not_silently_dropped(self):
+        selection = {"selected": [{"id": "unmapped-component", "name": "Unknown component", "kind": "component"}]}
+        report = plan_dependencies.build_report(selection, probe=False)
+        self.assertEqual(report["unknown_prerequisites"][0]["id"], "unmapped-component")
+
     def test_bundle_metadata_is_reported_as_untrusted(self):
         with tempfile.TemporaryDirectory() as temp:
             bundle = Path(temp)
