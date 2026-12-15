@@ -11,6 +11,7 @@ Initialized: 2026-12-15.
 - Recorded ten published HyperFrames skill names and install/update behavior.
 - Added tool records for Blender, OpenCV, FFmpeg, Three.js, GSAP, WebGL and WebGPU, including known license/cost/integration caveats.
 - Added source register, taxonomy, architecture, research methodology and third-party notices.
+- Added official Agent Skills interoperability references for Codex, Claude Code, GitHub Copilot, OpenCode and Gemini CLI.
 
 ### Automatic selection
 - `scripts/select_skills.py` infers capability tags from a brief, applies conservative free-only/local-only filters, ranks catalog records and selects a compact capability-covering set.
@@ -26,8 +27,9 @@ Initialized: 2026-12-15.
 
 ### Skill acquisition and local adapters
 - `scripts/acquire_skills.py` fetches public GitHub skill folders, resolves refs to commits, applies bounded/path-safe file selection, validates basic Agent Skills frontmatter, records hashes and creates untrusted review bundles.
+- Added a reusable first-party `motion-vfx-video-producer` Agent Skill at `.agents/skills/motion-vfx-video-producer/SKILL.md`.
 - Local install adapters are provided for Codex, Claude Code, GitHub Copilot, OpenCode and Gemini CLI project/user skill directories, based on product documentation and recorded in `adapters/agent_adapters.json`.
-- Installation verifies hashes, rejects unmanifested files, refuses overwrite, strips executable permission bits and requires explicit license/security review flags plus `--apply`.
+- Installation verifies file sizes and SHA-256 hashes, rejects unmanifested files and symlink redirection, refuses overwrite, strips executable permission bits and requires explicit license/security review flags plus `--apply`.
 - Does not support private GitHub repos, arbitrary hosts, package installation, MCP setup or remote hosted-agent installation.
 - Adapter claims are limited to the documented local skill directories; they do not imply that every feature of each host is compatible.
 
@@ -44,8 +46,8 @@ Initialized: 2026-12-15.
 - The library is not exhaustive and cannot guarantee professional output. Agents must run a proof of concept and inspect the final render.
 
 ## Validation history
-- GitHub Actions run #7 (commit `e41b515`, 2026-12-15) completed successfully before the dependency-planning additions.
-- A new CI run is required to validate the current commit. Do not treat the earlier green run as validation of later changes.
+- GitHub Actions run #46 (commit `9299711`, 2026-12-15) passed catalog/probe validation, all 27 unit tests, Python compilation and the one-command preparation smoke test.
+- Subsequent documentation/status-only updates trigger another CI run; check the latest Actions result before treating the final commit as green.
 
 ## Practical completion boundary
 The reusable repository toolkit is implemented: catalog → automatic selection → read-only prerequisite report → quarantined skill acquisition → reviewed local installation → production/QA instructions.
