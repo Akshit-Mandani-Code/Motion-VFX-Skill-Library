@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Akshit-Mandani-Code/Motion-VFX-Skill-Library/blob/main/templates/selection_report.schema.json",
+  "title": "Motion & VFX Skill Selection Report",
+  "type": "object",
+  "required": ["schema_version", "selector_version", "brief", "constraints", "requirements", "selected", "coverage", "execution_plan", "safety"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "selector_version": {"type": "string"},
+    "brief": {"type": "string"},
+    "constraints": {"type": "object", "properties": {"budget": {"enum": ["any", "free_only"]}, "local_only": {"type": "boolean"}}},
+    "requirements": {"type": "array", "items": {"type": "object", "required": ["tag"]}},
+    "selected": {"type": "array", "items": {"type": "object", "required": ["id", "name", "kind", "score", "matched_requirements", "reason", "risks"]}},
+    "alternatives": {"type": "array"},
+    "coverage": {"type": "object", "required": ["matched", "gaps"]},
+    "execution_plan": {"type": "array"},
+    "safety": {"type": "object", "required": ["auto_install", "auto_execute", "note"], "properties": {"auto_install": {"const": false}, "auto_execute": {"const": false}}}
+  },
+  "additionalProperties": true
+}
