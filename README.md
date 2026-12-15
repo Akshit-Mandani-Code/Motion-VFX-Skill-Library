@@ -25,6 +25,7 @@ For explicit capability hints, repeat `--tag <capability>`. Use `--budget free_o
 ## Start here
 
 **Verified local Agent Skills targets:** Codex, Claude Code, GitHub Copilot, OpenCode and Gemini CLI. Dedicated Cursor, hosted ChatGPT Skills and MCP transport are not implemented. See [adapter matrix](adapters/agent_adapters.json) and [integration guide](docs/AGENT_INTEGRATION.md).
+
 - [Project scope](docs/PROJECT_SCOPE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Automatic agent skill selection](docs/AGENT_AUTOPILOT.md)
