@@ -2,26 +2,30 @@
 
 Initialized: 2026-12-15.
 
-## Foundation delivered
-- Scope, architecture, taxonomy, audit methodology, and contribution rules.
-- Initial official/community source register.
-- Structured catalogs for skills, components, and tools.
-- Evidence labels and licensing/security policy.
-
-## Research completed in this phase
+## Research completed
 - Inspected official HyperFrames README, skills guide, repository LICENSE and live registry manifest.
-- Indexed all 456 entries from the current registry manifest: 210 blocks, 238 components and 8 examples.
-- Individually inspected six representative block manifests covering charts, transitions, liquid-glass VFX, shatter and camera movement.
-- Recorded the ten published skill names and current install/update behavior.
-- Confirmed the upstream repository license is Apache-2.0; individual third-party assets still require separate review.
+- Indexed all 456 registry entries: 210 blocks, 238 components and 8 examples.
+- Individually inspected six representative HyperFrames block manifests.
+- Recorded ten published HyperFrames skill names and install/update behavior.
+- Added an ecosystem tool catalog covering Blender, OpenCV, FFmpeg, Three.js, GSAP, WebGL and WebGPU.
+- Recorded primary-source license and integration caveats where inspected.
 
-## Still required
-- Inspect all 456 registry item manifests and implementation files, not only the index and six samples.
-- Audit every skill's scripts, references, runtime dependencies, API requirements and feature-level costs.
-- Inspect each community repository and individual skill.
-- Verify compatibility across target agents and local rendering stacks.
-- Build reproducible examples, render tests and compatibility checks.
-- Review fonts, media, logos, external assets and third-party licenses individually.
+## Current evidence
+- HyperFrames: registry index complete; six individual block manifests inspected.
+- Blender: Python API and project license/capabilities inspected; practical script and render test pending.
+- OpenCV: upstream repository/license inspected; module and codec dependency audit pending.
+- FFmpeg: official license guidance inspected; binary/build configuration and codec audit pending.
+- Three.js: upstream README and MIT license inspected; WebGPU/WebGL examples and addon audit pending.
+- GSAP: candidate recorded; current license/plugin terms still need primary-source audit.
+- WebGL/WebGPU: candidate records exist; browser/device compatibility matrix still needed.
+- Community skill repositories: detailed audits pending.
+
+## Next work
+- Build runnable proof-of-concept examples for Blender headless rendering, OpenCV frame transforms, FFmpeg filter graphs and Three.js procedural scenes.
+- Inspect GSAP current license and plugin terms.
+- Audit individual community skills, their dependencies, permissions, licenses and install commands.
+- Add hardware benchmarks and agent compatibility tests.
+- Review fonts, media, logos, models, HDRIs, textures and other third-party assets individually.
 
 ## Evidence labels
 - `verified`: primary source inspected; recorded claims confirmed.
