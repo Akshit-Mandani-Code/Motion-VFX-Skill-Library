@@ -26,7 +26,7 @@ Initialized: 2026-12-15.
 
 ### Skill acquisition and local adapters
 - `scripts/acquire_skills.py` fetches public GitHub skill folders, resolves refs to commits, applies bounded/path-safe file selection, validates basic Agent Skills frontmatter, records hashes and creates untrusted review bundles.
-- Local install adapters are provided for Codex, Claude Code and GitHub Copilot project/user skill directories, as recorded in `adapters/agent_adapters.json`.
+- Local install adapters are provided for Codex, Claude Code, GitHub Copilot, OpenCode and Gemini CLI project/user skill directories, based on product documentation and recorded in `adapters/agent_adapters.json`.
 - Installation verifies hashes, rejects unmanifested files, refuses overwrite, strips executable permission bits and requires explicit license/security review flags plus `--apply`.
 - Does not support private GitHub repos, arbitrary hosts, package installation, MCP setup or remote hosted-agent installation.
 - Adapter claims are limited to the documented local skill directories; they do not imply that every feature of each host is compatible.
