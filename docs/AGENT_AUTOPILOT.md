@@ -133,3 +133,9 @@ Use this shape in agent output or machine-readable logs:
 ```
 
 This schema is a reporting contract, not proof that the catalog already contains a fully automated selector implementation.
+
+## Machine-readable first-pass selector
+
+Run `python scripts/select_skills.py --brief "<brief>"` before choosing catalog candidates. Use `--budget free_only` or `--local-only` for explicit constraints and repeat `--tag <capability>` when the inferred tags are incomplete. Review its JSON output, especially `coverage.gaps`, `risks`, `alternatives` and the safety flags. See [selector usage](SELECTOR_USAGE.md) and the [selection report schema](../templates/selection_report.schema.json).
+
+The selector is deliberately advisory and offline: it does not fetch upstream sources, install packages, execute code or guarantee runtime compatibility. Continue with the upstream inspection and approval gates below.
