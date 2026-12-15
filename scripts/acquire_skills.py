@@ -44,7 +44,11 @@ def parse_source_url(url, ref_override=None, path_override=None):
     ref, source_path = ref_override, path_override
     if len(parts) >= 4 and parts[2] in ("tree", "blob"):
         if ref is None: ref = parts[3]
-        if source_path is None: source_path = "/".join(parts[4:])
+        if source_path is None:
+            source_path = "/".join(parts[4:])
+            if parts[2] == "blob" and PurePosixPath(source_path).name == "SKILL.md":
+                source_path = str(PurePosixPath(source_path).parent)
+                if source_path == ".": source_path = ""
     if source_path:
         normalized = PurePosixPath(source_path)
         if normalized.is_absolute() or any(p in ("", ".", "..") for p in normalized.parts):
