@@ -23,7 +23,7 @@ The result is untrusted. No downloaded code is executed. Inspect SKILL.md, all s
 Before installation, a human/operator must independently establish:
 - the upstream source and commit are the intended ones;
 - the license covers the skill files and intended use/redistribution;
-- scripts and instructions are safe and do not request secrets, disable safeguards, exfiltrate data or run destructive commands;
+- scripts and instructions are safe and do not request secrets, disable safeguards, exfiltrate data or run destructive commands; identify telemetry/account-linked usage events and obtain consent before any are sent;
 - dependencies, API keys, network calls, hardware and costs are understood;
 - asset/font/media rights are separately understood.
 
