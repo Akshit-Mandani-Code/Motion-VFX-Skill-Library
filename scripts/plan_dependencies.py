@@ -101,10 +101,10 @@ def build_report(selection, bundles=None, probe=True, agent=None):
             items.append({"id": cid, "name": candidate.get("name", cid), "kind": "skill",
                           "checks": [], "status": "unknown",
                           "note": "No structured runtime prerequisites are recorded for this skill. Inspect its upstream SKILL.md and referenced files."})
-        elif tool:
+        else:
             items.append({"id": cid, "name": candidate.get("name", cid), "kind": candidate.get("kind"),
                           "checks": [], "status": "unknown",
-                          "note": "No curated executable probe exists for this catalog record."})
+                          "note": "No curated prerequisite record exists for this catalog item; inspect its upstream manifest and runtime requirements."})
     bundle_reports = []
     for bundle_path in bundles or []:
         path = Path(bundle_path).expanduser().resolve()
