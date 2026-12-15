@@ -54,4 +54,43 @@ try:
 except Exception as exc:
     report_failure("catalog/dependencies.json", exc)
 
+# Validate the first-party Agent Skill metadata and adapter directory declarations.
+try:
+    skill_dir = ROOT / ".agents/skills/motion-vfx-video-producer"
+    skill_file = skill_dir / "SKILL.md"
+    skill_text = skill_file.read_text(encoding="utf-8")
+    if not skill_text.startswith("---\\n"):
+        raise ValueError("SKILL.md must start with YAML frontmatter")
+    end = skill_text.find("\\n---", 4)
+    if end < 0:
+        raise ValueError("SKILL.md frontmatter closing delimiter is missing")
+    metadata = {}
+    for line in skill_text[4:end].splitlines():
+        match = re.match(r"^([A-Za-z][A-Za-z0-9_-]*):\\s*(.*?)\\s*$", line)
+        if match:
+            metadata[match.group(1)] = match.group(2).strip().strip("\\\"'")
+    if metadata.get("name") != skill_dir.name:
+        raise ValueError("skill name must match its directory name")
+    description = metadata.get("description", "")
+    if not description or len(description) > 1024 or "<" in description or ">" in description:
+        raise ValueError("skill description must be 1-1024 characters and contain no angle brackets")
+    print("OK: first-party Agent Skill frontmatter")
+except Exception as exc:
+    report_failure("first-party Agent Skill", exc)
+
+try:
+    data = json.loads((ROOT / "adapters/agent_adapters.json").read_text(encoding="utf-8"))
+    adapters = data.get("adapters") if isinstance(data, dict) else None
+    if not isinstance(adapters, list) or not adapters:
+        raise ValueError("expected adapters array")
+    ids = [item.get("id") for item in adapters if isinstance(item, dict)]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate adapter IDs")
+    for item in adapters:
+        if not item.get("project_directory") or not item.get("user_directory") or not str(item.get("evidence_url", "")).startswith("https://"):
+            raise ValueError(f"incomplete adapter evidence or path: {item.get('id')}")
+    print(f"OK: adapters/agent_adapters.json ({len(adapters)} adapters)")
+except Exception as exc:
+    report_failure("adapters/agent_adapters.json", exc)
+
 raise SystemExit(1 if failed else 0)
