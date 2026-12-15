@@ -154,7 +154,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--selection", required=True, type=Path, help="JSON produced by select_skills.py")
     parser.add_argument("--bundle", action="append", default=[], help="Optional acquired review bundle; repeatable")
-    parser.add_argument("--agent", choices=("codex", "claude", "copilot"), help="Target adapter to record in report")
+    parser.add_argument("--agent", choices=("codex", "claude", "copilot", "opencode", "gemini"), help="Target adapter to record in report")
     parser.add_argument("--no-probe", action="store_true", help="Do not inspect local executables/modules")
     parser.add_argument("--output", type=Path, help="Write JSON report to this path")
     args = parser.parse_args()
