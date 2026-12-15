@@ -13,6 +13,7 @@ A source-audited capability library for AI agents producing professional video: 
 - [Skill catalog](catalog/skills.json)
 - [Component catalog](catalog/components.json)
 - [Tool catalog](catalog/tools.json)
+- [Runnable implementation examples](examples/README.md)
 - [Current status](STATUS.md)
 - [Contributing](CONTRIBUTING.md)
 
