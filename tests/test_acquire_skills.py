@@ -36,6 +36,16 @@ class AcquisitionTests(unittest.TestCase):
             self.assertEqual(loaded["skill_name"], fields["name"])
             (skill/"SKILL.md").write_text("tampered",encoding="utf-8")
             with self.assertRaises(acquirer.AcquisitionError): acquirer.verify_bundle(root)
+    def test_verifies_manifest_file_size(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root, skill = Path(temp)/"bundle", Path(temp)/"bundle"/"skill"
+            skill.mkdir(parents=True)
+            data = b"---\\nname: sample-skill\\ndescription: Sample skill for tests.\\nlicense: MIT\\n---\\n# Sample\\n"
+            (skill/"SKILL.md").write_bytes(data)
+            (root/"manifest.json").write_text(json.dumps({"trust":"untrusted_pending_review","skill_name":"sample-skill","files":[{"path":"SKILL.md","size":1,"sha256":acquirer.sha256(data)}]}),encoding="utf-8")
+            with self.assertRaises(acquirer.AcquisitionError):
+                acquirer.verify_bundle(root)
+
     def test_agent_target_mappings(self):
         self.assertEqual(acquirer.PROJECT_AGENTS["codex"],".agents/skills")
         self.assertEqual(acquirer.PROJECT_AGENTS["claude"],".claude/skills")
