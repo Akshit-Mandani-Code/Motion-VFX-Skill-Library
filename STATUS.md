@@ -20,30 +20,36 @@ Initialized: 2026-12-15.
 - WebGL/WebGPU: candidate records exist; browser/device compatibility matrix still needed.
 - Community skill repositories: detailed audits pending.
 
-## Implementation examples added
-- Added runnable starter examples for Blender, Three.js, FFmpeg, OpenCV and GSAP under `examples/`.
-- Blender script creates a procedural orbital scene and renders a PNG preview through background mode.
-- Three.js example creates an animated procedural particle field.
-- FFmpeg example scales, pads, grades and fades in video/audio; output codec availability depends on the installed build.
-- OpenCV example decodes frames, applies Canny edge detection and writes an MP4 preview; writer codec availability is environment-dependent.
-- GSAP example demonstrates a replayable browser timeline.
-- Static source review only. No Blender render, browser execution, FFmpeg transcode or OpenCV encode was run in this environment. Runtime status remains not_run.
+## Implementation examples
+- Added starter examples for Blender, Three.js, FFmpeg, OpenCV and GSAP under `examples/`.
+- Static source review only; no matching runtime execution has been recorded.
 
-## Selector implementation
-- Added `scripts/select_skills.py`, a standard-library CLI that infers capability tags, applies conservative free-only/local-only filters, ranks records and uses greedy coverage selection to avoid unnecessary duplicate candidates.
-- Selector output includes score breakdowns, sources, license/cost/API/hardware metadata, risks, alternatives, coverage gaps and a staged execution plan.
-- Added `templates/selection_report.schema.json`, `docs/SELECTOR_USAGE.md` and unit tests covering inference, strict filters, unknown metadata, index-only component warnings, redundancy avoidance and the safety contract.
-- Updated `AGENTS.md` and the autopilot workflow so compatible agents are instructed to run the selector before selecting skills.
-- Safety defaults: offline; no auto-install; no auto-execution.
-- The updated tests have not yet been executed in a Python runtime in this session. After cloning, run `python -m unittest discover -s tests -v`, `python scripts/validate_catalog.py` and the example CLI command in the selector usage guide.
+## Automatic selector
+- Added `scripts/select_skills.py`, a standard-library CLI that infers capability tags, applies conservative free-only/local-only filters, ranks records and uses greedy coverage selection.
+- Added selection JSON schema, usage guide, sample briefs and unit tests.
+- Selector is advisory/offline and never fetches, installs or executes external code.
+
+## Acquisition and agent adapters
+- Added `scripts/acquire_skills.py` with public GitHub source resolution, commit pinning, bounded file acquisition, path/symlink/submodule rejection, Agent Skills frontmatter validation, SHA-256 manifests and untrusted quarantine bundles.
+- Added local installer adapters for Codex, Claude Code and GitHub Copilot project/user skill directories, based on the VS Code Agent Skills reference.
+- Installer verifies bundle hashes, rejects unmanifested files, refuses overwrite, strips executable bits and never runs downloaded scripts.
+- Installation requires explicit license/security review attestations and `--apply`; unknown license evidence is blocked.
+- Added acquisition tests, adapter matrix, documentation and GitHub Actions validation workflow.
+- Security review remains a human/operator responsibility. This is not a malware scanner, legal license determination, dependency installer or remote hosted-agent integration.
+
+## Validation status
+- GitHub commits and file writes succeeded.
+- GitHub Actions workflow was added to run catalog validation, unit tests and Python compilation on pushes/PRs.
+- Runtime/CI results are pending; do not describe tests as passed until a workflow run reports success.
 
 ## Next work
-- Execute each implementation example in a matching environment and record exact tool/runtime versions, logs, output artifacts and failures.
-- Convert proven workflows into reusable agent skill files with clear input/output contracts and fallback behavior.
-- Audit individual community skills, dependencies, permissions, licenses and install commands.
-- Add hardware benchmarks and agent compatibility tests.
-- Review fonts, media, logos, models, HDRIs, textures and other third-party assets individually.
-- Build agent-specific adapters and a permission-gated fetch/install layer only after provenance, licensing and execution safeguards are designed.
+- Confirm GitHub Actions passes and fix any failures.
+- Add adapters only after verifying each product's official discovery behavior.
+- Add signed provenance and optional pinned-commit updates.
+- Add safe dependency reporting and reviewable SBOM output.
+- Audit individual community skills, their dependencies, permissions, licenses and install commands.
+- Execute implementation examples in matching environments and record versions, logs, outputs and failures.
+- Review fonts, media, logos, models, HDRIs, textures and third-party assets individually.
 
 ## Evidence labels
 - `verified`: primary source inspected; recorded claims confirmed.
