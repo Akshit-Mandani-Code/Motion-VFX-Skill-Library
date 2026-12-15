@@ -23,3 +23,12 @@ When a user asks you to create or edit a video, do not ask them to name tools or
 - Preserve user constraints such as style, duration, resolution, deadline, budget, privacy and local-only requirements.
 
 This file is a portable instruction entry point; individual agents may require an adapter or explicit repository import.
+
+## Automatic selector
+Before manually choosing catalog records for a video brief, run:
+
+```bash
+python scripts/select_skills.py --brief "<the user's complete video brief>"
+```
+
+Use `--budget free_only`, `--local-only`, and repeatable `--tag <capability>` when the user has stated those constraints. Review `coverage.gaps`, candidate risks and alternatives. The selector is a first-pass ranker, not an authority: verify upstream manifests/instructions, licenses, costs, dependencies and agent compatibility before use. It never installs or executes candidates.
