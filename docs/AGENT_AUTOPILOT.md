@@ -10,16 +10,16 @@ Extract deliverable, story, audience, tone, visual language, shot structure, dur
 The CLI uses transparent phrase rules in `scripts/select_skills.py`. It currently recognizes video production, motion graphics, typography, 2D/3D animation, particles, shaders, compositing, tracking, image/video processing, audio, captions, color, rendering, transcoding, charts, simulations, modeling, browser graphics, QA, storyboarding and transitions. Extend the rules as the taxonomy grows. Use repeatable `--tag` arguments for requirements the rule-based inference misses.
 
 ## 3. Run the machine-readable selector
-From the repository root:
+From the repository root, use the combined preparation workflow:
 ```bash
-python scripts/select_skills.py --brief "<complete user brief>"
+python scripts/prepare_video.py --brief "<complete user brief>" --output build/video-plan.json
 ```
-Optional constraints:
+Optional constraints and hints:
 ```bash
-python scripts/select_skills.py --brief "<brief>" --budget free_only --local-only
-python scripts/select_skills.py --brief "<brief>" --tag kinetic-typography --tag compositing
+python scripts/prepare_video.py --brief "<brief>" --budget free_only --local-only --agent codex
+python scripts/prepare_video.py --brief "<brief>" --tag kinetic-typography --tag compositing
 ```
-Use `--output build/selection.json` to save the JSON plan. The selector reads `catalog/skills.json`, `catalog/components.json` and `catalog/tools.json`.
+The combined command runs the selector and read-only prerequisite probes. Use `--no-probe` to skip local checks. The standalone `scripts/select_skills.py` remains available when only a capability selection is needed.
 
 ## 4. Interpret selection and scoring
 The selector applies conservative filters, ranks matching records and uses a greedy coverage pass to prefer a smaller set covering distinct requirements. It reports score breakdowns, risks, alternatives and coverage gaps.
@@ -46,4 +46,4 @@ Distinguish selected, inspected, installed, executed and verified. Report chosen
 ## Safety contract
 The generated JSON includes `auto_install=false`, `auto_execute=false` and `network_access=false`. These must remain false unless a separately designed, permission-gated acquisition/execution system is implemented and reviewed.
 
-See [selector usage](SELECTOR_USAGE.md), [selection report schema](../templates/selection_report.schema.json) and [agent entry instructions](../AGENTS.md).
+See [selector usage](SELECTOR_USAGE.md), [dependency planning](DEPENDENCY_PLANNING.md), [selection report schema](../templates/selection_report.schema.json), [combined report schema](../templates/video_preparation_report.schema.json) and [agent entry instructions](../AGENTS.md).
