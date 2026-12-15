@@ -30,7 +30,7 @@ python scripts/prepare_video.py --brief "Create a short 3D motion graphics video
 ## Important
 - The selector is offline and advisory. It does not crawl the internet, fetch skills, install packages or execute third-party code.
 - The preparation workflow combines selection with fixed, read-only local probes. It does not inspect credentials or validate GPU rendering, codecs, fonts, plugins, or browser features.
-- The acquisition CLI supports public GitHub skill folders and three documented local agent directory layouts. It does not support private repositories or install dependencies.
+- The acquisition CLI supports public GitHub skill folders and five documented local agent directory mappings (Codex, Claude Code, GitHub Copilot, OpenCode and Gemini CLI). It does not support private repositories or install dependencies.
 - Fetching creates an untrusted bundle. No downloaded scripts are executed.
 - Installation requires explicit `--license-reviewed --security-reviewed --apply` flags and refuses unknown license evidence.
 - Never claim a skill is installed merely because it is listed in the catalog.
