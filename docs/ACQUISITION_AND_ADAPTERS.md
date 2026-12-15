@@ -31,13 +31,15 @@ Unknown licensing is blocked. A frontmatter license identifier or repository LIC
 
 ## Stage 3 — Install to an agent
 
-The initial adapter supports project and user skill directories documented by the VS Code Agent Skills reference:
+supports five documented local directory mappings. The three VS Code harness mappings are documented in the VS Code Agent Skills reference; OpenCode and Gemini CLI independently document the shared `.agents/skills` alias:
 
 | Target | Project scope | User scope |
 |---|---|---|
 | OpenAI Codex | .agents/skills/<name>/ | ~/.agents/skills/<name>/ |
 | Claude Code | .claude/skills/<name>/ | ~/.claude/skills/<name>/ |
 | GitHub Copilot | .github/skills/<name>/ | ~/.copilot/skills/<name>/ |
+| OpenCode | .agents/skills/<name>/ | ~/.agents/skills/<name>/ |
+| Gemini CLI | .agents/skills/<name>/ | ~/.agents/skills/<name>/ |
 
 Install is an explicit filesystem operation. It requires both review attestations and --apply:
 
@@ -47,7 +49,7 @@ For user scope, use --scope user. Existing skill folders are never overwritten. 
 
 ## Interchange format and adapters
 
-SKILL.md plus optional scripts/, references/ and assets/ is the portable interchange package. Agent-specific discovery paths are adapter configuration, not changes to the skill contents. This first release supports three documented target layouts; other agent products must be added only after their official discovery behavior is verified.
+SKILL.md plus optional scripts/, references/ and assets/ is the portable interchange package. Agent-specific discovery paths are adapter configuration, not changes to the skill contents. The adapters cover five documented local target layouts. A shared format alone does not guarantee compatibility with every agent surface or runtime.
 
 ## Limits
 
