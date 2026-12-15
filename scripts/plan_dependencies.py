@@ -16,7 +16,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEPENDENCIES = ROOT / "catalog/dependencies.json"
-TOOLS = ROOT / "catalog/tools.json"
 
 
 def load_json(path):
@@ -81,10 +80,8 @@ def build_report(selection, bundles=None, probe=True, agent=None):
     if not isinstance(selection, dict) or not isinstance(selection.get("selected"), list):
         raise ValueError("Selection input must be a JSON object with a selected array.")
     dep_data = load_json(DEPENDENCIES)
-    tool_data = load_json(TOOLS)
     dep_index = {x["id"]: x for x in dep_data.get("records", [])}
-    tool_index = {x["id"]: x for x in tool_data.get("records", [])}
-    items, seen = [], set()
+    items = []
     for candidate in selection["selected"]:
         cid = candidate.get("id")
         if not isinstance(cid, str):
@@ -96,7 +93,6 @@ def build_report(selection, bundles=None, probe=True, agent=None):
                           "checks": [run_check(c, probe) for c in dep.get("checks", [])],
                           "install_guidance": dep.get("install_guidance"),
                           "verification_limit": dep.get("verification")})
-            seen.add(cid)
         elif candidate.get("kind") == "skill":
             items.append({"id": cid, "name": candidate.get("name", cid), "kind": "skill",
                           "checks": [], "status": "unknown",
