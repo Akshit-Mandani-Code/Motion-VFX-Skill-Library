@@ -1,10 +1,12 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "adapters": [
     {"id":"codex","name":"OpenAI Codex","project_directory":".agents/skills","user_directory":"~/.agents/skills","skill_format":"Agent Skills SKILL.md","evidence_url":"https://code.visualstudio.com/docs/agents/reference/agent-skills-reference","status":"supported"},
     {"id":"claude","name":"Claude Code","project_directory":".claude/skills","user_directory":"~/.claude/skills","skill_format":"Agent Skills SKILL.md","evidence_url":"https://code.visualstudio.com/docs/agents/reference/agent-skills-reference","status":"supported"},
-    {"id":"copilot","name":"GitHub Copilot","project_directory":".github/skills","user_directory":"~/.copilot/skills","skill_format":"Agent Skills SKILL.md","evidence_url":"https://code.visualstudio.com/docs/agents/reference/agent-skills-reference","status":"supported"}
+    {"id":"copilot","name":"GitHub Copilot","project_directory":".github/skills","user_directory":"~/.copilot/skills","skill_format":"Agent Skills SKILL.md","evidence_url":"https://code.visualstudio.com/docs/agents/reference/agent-skills-reference","status":"supported"},
+    {"id":"opencode","name":"OpenCode","project_directory":".agents/skills","user_directory":"~/.agents/skills","skill_format":"Agent Skills SKILL.md","evidence_url":"https://opencode.ai/docs/skills/","status":"supported"},
+    {"id":"gemini","name":"Gemini CLI","project_directory":".agents/skills","user_directory":"~/.agents/skills","skill_format":"Agent Skills SKILL.md","evidence_url":"https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/using-agent-skills.md","status":"supported"}
   ],
-  "not_yet_supported": ["OpenCode","Cursor","Gemini CLI","ChatGPT hosted Skills","MCP skill server transport"],
-  "note": "Do not infer support from shared format alone; add an adapter only after verifying the product's official discovery and installation behavior."
+  "not_yet_supported": ["Cursor dedicated adapter","ChatGPT hosted Skills","MCP skill server transport"],
+  "note": "Support means a documented local Agent Skills directory mapping only. It does not guarantee all agent runtime features, host surfaces or permissions. OpenCode and Gemini CLI support the shared .agents/skills alias; verify the target host version and skill permissions."
 }
