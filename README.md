@@ -27,6 +27,8 @@ For explicit capability hints, repeat `--tag <capability>`. Use `--budget free_o
 - [Architecture](docs/ARCHITECTURE.md)
 - [Automatic agent skill selection](docs/AGENT_AUTOPILOT.md)
 - [One-command preparation and dependency planning](docs/DEPENDENCY_PLANNING.md)
+- [AI agent integration guide](docs/AGENT_INTEGRATION.md)
+- [Reusable video producer Agent Skill](.agents/skills/motion-vfx-video-producer/SKILL.md)
 - [Machine-readable selector CLI](docs/SELECTOR_USAGE.md)
 - [Skill acquisition and agent adapters](docs/ACQUISITION_AND_ADAPTERS.md)
 - [Agent entry instructions](AGENTS.md)
