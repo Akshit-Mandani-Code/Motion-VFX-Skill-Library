@@ -30,8 +30,8 @@ Initialized: 2026-12-15.
 - Static source review only. No Blender render, browser execution, FFmpeg transcode or OpenCV encode was run in this environment. Runtime status remains not_run.
 
 ## Next work
-- Build runnable proof-of-concept examples for Blender headless rendering, OpenCV frame transforms, FFmpeg filter graphs and Three.js procedural scenes.
-- Inspect GSAP current license and plugin terms.
+- Execute each example in a matching environment and record exact tool/runtime versions, logs, output artifacts and any failures.
+- Convert the proven workflows into reusable agent skill files with clear input/output contracts and fallback behavior.
 - Audit individual community skills, their dependencies, permissions, licenses and install commands.
 - Add hardware benchmarks and agent compatibility tests.
 - Review fonts, media, logos, models, HDRIs, textures and other third-party assets individually.
