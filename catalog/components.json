@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "records": [],
+  "notes": "Populate from the live HyperFrames registry after inspecting its current source. Do not invent component names, categories, counts, install commands, or compatibility."
+}
