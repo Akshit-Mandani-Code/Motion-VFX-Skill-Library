@@ -3,18 +3,52 @@
   "$id": "https://github.com/Akshit-Mandani-Code/Motion-VFX-Skill-Library/blob/main/templates/selection_report.schema.json",
   "title": "Motion & VFX Skill Selection Report",
   "type": "object",
-  "required": ["schema_version", "selector_version", "brief", "constraints", "requirements", "selected", "coverage", "execution_plan", "safety"],
+  "required": ["schema_version", "selector_version", "brief", "constraints", "requirements", "selected", "alternatives", "coverage", "execution_plan", "safety"],
   "properties": {
     "schema_version": {"type": "string"},
     "selector_version": {"type": "string"},
-    "brief": {"type": "string"},
-    "constraints": {"type": "object", "properties": {"budget": {"enum": ["any", "free_only"]}, "local_only": {"type": "boolean"}}},
-    "requirements": {"type": "array", "items": {"type": "object", "required": ["tag"]}},
-    "selected": {"type": "array", "items": {"type": "object", "required": ["id", "name", "kind", "score", "matched_requirements", "reason", "risks"]}},
-    "alternatives": {"type": "array"},
-    "coverage": {"type": "object", "required": ["matched", "gaps"]},
-    "execution_plan": {"type": "array"},
-    "safety": {"type": "object", "required": ["auto_install", "auto_execute", "note"], "properties": {"auto_install": {"const": false}, "auto_execute": {"const": false}}}
+    "brief": {"type": "string", "minLength": 1},
+    "constraints": {
+      "type": "object",
+      "required": ["budget", "local_only", "max_per_catalog"],
+      "properties": {
+        "budget": {"enum": ["any", "free_only"]},
+        "local_only": {"type": "boolean"},
+        "max_per_catalog": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "requirements": {"type": "array", "items": {"type": "object", "required": ["tag", "inferred_from"], "properties": {"tag": {"type": "string"}, "inferred_from": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}},
+    "selected": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+    "alternatives": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+    "coverage": {"type": "object", "required": ["matched", "gaps"], "properties": {"matched": {"type": "array", "items": {"type": "string"}}, "gaps": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "execution_plan": {"type": "array", "items": {"type": "object", "required": ["step", "action", "status"], "properties": {"step": {"type": "integer"}, "action": {"type": "string"}, "status": {"type": "string"}}, "additionalProperties": false}},
+    "safety": {"type": "object", "required": ["auto_install", "auto_execute", "network_access", "note"], "properties": {"auto_install": {"const": false}, "auto_execute": {"const": false}, "network_access": {"const": false}, "note": {"type": "string"}}, "additionalProperties": false}
   },
-  "additionalProperties": true
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "required": ["id", "name", "kind", "score", "score_breakdown", "matched_requirements", "reason", "license", "cost", "api_required", "hardware", "evidence_status", "compatibility", "risks"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "kind": {"enum": ["skill", "tool", "component"]},
+        "score": {"type": "integer", "minimum": 0, "maximum": 100},
+        "score_breakdown": {"type": "object"},
+        "matched_requirements": {"type": "array", "items": {"type": "string"}},
+        "reason": {"type": "string"},
+        "source": {"type": ["string", "null"]},
+        "license": {"type": "string"},
+        "cost": {"type": "string"},
+        "api_required": {"type": "string"},
+        "hardware": {"type": "string"},
+        "evidence_status": {"type": "string"},
+        "compatibility": {"type": "string"},
+        "install_command": {"type": ["string", "null"]},
+        "risks": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
 }
