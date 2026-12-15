@@ -7,6 +7,8 @@ A source-audited capability library for AI agents producing professional video: 
 ## Start here
 - [Project scope](docs/PROJECT_SCOPE.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Automatic agent skill selection](docs/AGENT_AUTOPILOT.md)
+- [Agent entry instructions](AGENTS.md)
 - [Research methodology](docs/RESEARCH_METHODOLOGY.md)
 - [Capability taxonomy](docs/TAXONOMY.md)
 - [Source register](research/SOURCES.md)
