@@ -9,6 +9,8 @@ SPEC.loader.exec_module(acquirer)
 class AcquisitionTests(unittest.TestCase):
     def test_accepts_public_github_tree_url(self):
         self.assertEqual(acquirer.parse_source_url("https://github.com/example/repo/tree/main/skills/test-skill"), ("example","repo","main","skills/test-skill"))
+    def test_accepts_direct_skill_md_blob_url(self):
+        self.assertEqual(acquirer.parse_source_url("https://github.com/example/repo/blob/main/skills/test-skill/SKILL.md"), ("example", "repo", "main", "skills/test-skill"))
     def test_rejects_non_github_source(self):
         with self.assertRaises(acquirer.AcquisitionError): acquirer.parse_source_url("https://evil.example/repo")
     def test_rejects_path_traversal(self):
