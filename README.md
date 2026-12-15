@@ -42,6 +42,7 @@ For explicit capability hints, repeat `--tag <capability>`. Use `--budget free_o
 - [Component catalog](catalog/components.json)
 - [Tool catalog](catalog/tools.json)
 - [Prerequisite probe catalog](catalog/dependencies.json)
+- [Combined preparation report schema](templates/video_preparation_report.schema.json)
 - [Agent adapter matrix](adapters/agent_adapters.json)
 - [Runnable implementation examples](examples/README.md)
 - [Current status](STATUS.md)
