@@ -22,3 +22,10 @@ Official HyperFrames skills/docs/registry; community skills; motion graphics and
 Every catalog entry records its upstream source/revision, license, dependencies, cost, hardware/API requirements, compatibility, and audit status. Unknown values stay unknown. Third-party code is not copied unless its license permits redistribution.
 
 The initial catalog is a research foundation, not a claim of exhaustive verification. See [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Ecosystem catalogs
+
+- [Tool and engine catalog](catalog/tools.json) — Blender, OpenCV, FFmpeg, Three.js, GSAP, WebGL and WebGPU, with capability, integration and licensing notes.
+- [HyperFrames registry catalog](catalog/components.json) — indexed official registry entries and audit status.
+- [Skill catalog](catalog/skills.json) — official and community skill sources.
+- [Source register](research/SOURCES.md) — inspected sources and remaining research.
