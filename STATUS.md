@@ -36,6 +36,11 @@ Initialized: 2026-12-15.
 - Add hardware benchmarks and agent compatibility tests.
 - Review fonts, media, logos, models, HDRIs, textures and other third-party assets individually.
 
+## Selector implementation added
+- Added `scripts/select_skills.py`, a standard-library CLI that infers capability tags, scores skills/tools/components, applies conservative free-only/local-only filters, reports risks and coverage gaps, and emits a JSON execution plan.
+- Added `templates/selection_report.schema.json`, selector usage documentation and unit tests.
+- The selector is advisory and offline. It does not fetch, install or execute third-party code. Runtime tests have not yet been executed in a Python environment; run `python -m unittest discover -s tests` and `python scripts/select_skills.py --brief "Create a cinematic 3D product promo with kinetic typography and particles"` after cloning.
+
 ## Evidence labels
 - `verified`: primary source inspected; recorded claims confirmed.
 - `partially_verified`: source inspected; some fields unknown.
