@@ -35,7 +35,7 @@ The catalogs are indexes, not executable skill payloads. Follow each selected so
 Choose one primary production engine where possible, then only specialized capabilities needed for particular shots/effects and shared ingest, compositing, audio, delivery and QA utilities. Avoid redundant or conflicting engines. Map selections to shots and provide a fallback for critical functions.
 
 ## 7. Execute safely
-The selector does not install, execute, download or make network requests. Inspect scripts before running them; isolate untrusted code; never expose credentials. Ask before paid services, destructive changes or transmitting private assets. Adapt upstream instructions to the active agent only after confirming its skill format.
+The selector does not install, execute, download or make network requests. Inspect scripts before running them; isolate untrusted code; never expose credentials. Ask before paid services, destructive changes, transmitting private assets, telemetry or account-linked usage events. Respect opt-outs. Adapt upstream instructions to the active agent only after confirming its skill format.
 
 ## 8. Prove and validate
 Render a short representative proof first. Check visual consistency, typography, motion, dimensions, frame rate, duration, codec, alpha, audio sync/loudness, missing assets/fonts/plugins, render errors and user constraints. Inspect representative frames and the final output before delivery.
