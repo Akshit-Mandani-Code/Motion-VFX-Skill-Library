@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-15",
+  "records": [
+    {"id":"gsap","name":"GSAP","url":"https://gsap.com/","category":"animation-runtime","license":"verify-current-terms","cost":"verify-current-terms","evidence_status":"discovered"},
+    {"id":"threejs","name":"Three.js","url":"https://threejs.org/","category":"3d-rendering","license":"verify-upstream","cost":"unknown","evidence_status":"discovered"},
+    {"id":"webgl","name":"WebGL","url":"https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API","category":"browser-gpu-api","license":"platform-api","cost":"no-direct-api-fee","evidence_status":"discovered"},
+    {"id":"webgpu","name":"WebGPU","url":"https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API","category":"browser-gpu-api","license":"platform-api","cost":"no-direct-api-fee","evidence_status":"discovered"},
+    {"id":"blender","name":"Blender","url":"https://www.blender.org/","category":"3d-dcc","license":"verify-upstream","cost":"verify-upstream","evidence_status":"discovered"},
+    {"id":"ffmpeg","name":"FFmpeg","url":"https://ffmpeg.org/","category":"media-processing","license":"verify-build-configuration","cost":"no-direct-api-fee","evidence_status":"discovered"}
+  ]
+}
