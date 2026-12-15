@@ -46,8 +46,8 @@ Initialized: 2026-12-15.
 - The library is not exhaustive and cannot guarantee professional output. Agents must run a proof of concept and inspect the final render.
 
 ## Validation history
-- GitHub Actions run #46 (commit `9299711`, 2026-12-15) passed catalog/probe validation, all 27 unit tests, Python compilation and the one-command preparation smoke test.
-- Subsequent documentation/status-only updates trigger another CI run; check the latest Actions result before treating the final commit as green.
+- GitHub Actions run #55 (commit `282e02d`, 2026-12-15) passed catalog/probe validation, all 27 unit tests, Python compilation and the one-command preparation smoke test.
+- Run #46 also passed the complete preparation workflow and first-party skill metadata validation; #55 validates the subsequent telemetry, dependency-catalog and documentation changes.
 
 ## Practical completion boundary
 The reusable repository toolkit is implemented: catalog → automatic selection → read-only prerequisite report → quarantined skill acquisition → reviewed local installation → production/QA instructions.
