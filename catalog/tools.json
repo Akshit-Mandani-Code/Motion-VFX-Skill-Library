@@ -2,11 +2,182 @@
   "schema_version": "1.0.0",
   "updated_at": "2026-12-15",
   "records": [
-    {"id":"gsap","name":"GSAP","url":"https://gsap.com/","category":"animation-runtime","license":"verify-current-terms","cost":"verify-current-terms","evidence_status":"discovered"},
-    {"id":"threejs","name":"Three.js","url":"https://threejs.org/","category":"3d-rendering","license":"verify-upstream","cost":"unknown","evidence_status":"discovered"},
-    {"id":"webgl","name":"WebGL","url":"https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API","category":"browser-gpu-api","license":"platform-api","cost":"no-direct-api-fee","evidence_status":"discovered"},
-    {"id":"webgpu","name":"WebGPU","url":"https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API","category":"browser-gpu-api","license":"platform-api","cost":"no-direct-api-fee","evidence_status":"discovered"},
-    {"id":"blender","name":"Blender","url":"https://www.blender.org/","category":"3d-dcc","license":"verify-upstream","cost":"verify-upstream","evidence_status":"discovered"},
-    {"id":"ffmpeg","name":"FFmpeg","url":"https://ffmpeg.org/","category":"media-processing","license":"verify-build-configuration","cost":"no-direct-api-fee","evidence_status":"discovered"}
+    {
+      "id": "gsap",
+      "name": "GSAP",
+      "url": "https://gsap.com/",
+      "docs": "https://gsap.com/docs/v3/",
+      "category": "javascript-animation-engine",
+      "capabilities": [
+        "timeline-animation",
+        "svg-animation",
+        "scroll-driven-motion",
+        "text-animation",
+        "sequencing",
+        "easing"
+      ],
+      "license": "verify-current-GSAP-license-and-plugin-terms-before-redistribution",
+      "cost": "core usage and commercial/plugin terms must be checked against current official terms",
+      "api_required": "no",
+      "hardware": "browser/runtime dependent; no special GPU required for ordinary DOM/SVG animation",
+      "integration": "JavaScript package; can sequence DOM, SVG, canvas and Three.js properties",
+      "evidence_status": "discovered",
+      "sources": [
+        "https://gsap.com/docs/v3/"
+      ]
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "url": "https://threejs.org/",
+      "docs": "https://threejs.org/docs/",
+      "category": "web-3d-engine",
+      "capabilities": [
+        "3d-scenes",
+        "cameras",
+        "lights",
+        "materials",
+        "particles",
+        "shaders",
+        "webgl",
+        "webgpu"
+      ],
+      "license": "MIT (upstream repository; check assets/addons and other dependencies separately)",
+      "cost": "free-and-open-source",
+      "api_required": "no",
+      "hardware": "GPU/browser dependent; scene complexity and resolution determine requirements",
+      "integration": "JavaScript package or browser module; current builds provide WebGL and WebGPU renderers",
+      "evidence_status": "partially_verified",
+      "sources": [
+        "https://github.com/mrdoob/three.js",
+        "https://github.com/mrdoob/three.js/blob/dev/LICENSE"
+      ]
+    },
+    {
+      "id": "webgl",
+      "name": "WebGL",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API",
+      "category": "browser-gpu-api",
+      "capabilities": [
+        "gpu-rendering",
+        "fragment-shaders",
+        "vertex-shaders",
+        "post-processing",
+        "particles"
+      ],
+      "license": "browser-platform-api; shader/application code has its own license",
+      "cost": "no direct API fee",
+      "api_required": "no",
+      "hardware": "supported browser and GPU/driver required; capability varies by device",
+      "integration": "JavaScript browser API; commonly used through Three.js or custom renderer",
+      "evidence_status": "partially_verified",
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API"
+      ]
+    },
+    {
+      "id": "webgpu",
+      "name": "WebGPU",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API",
+      "category": "browser-gpu-api",
+      "capabilities": [
+        "gpu-compute",
+        "rendering",
+        "compute-shaders",
+        "particle-simulation",
+        "post-processing"
+      ],
+      "license": "browser-platform-api; shader/application code has its own license",
+      "cost": "no direct API fee",
+      "api_required": "no",
+      "hardware": "supported browser, operating system and GPU/driver required; availability is not universal",
+      "integration": "JavaScript browser API; can be used directly or through Three.js WebGPU renderer",
+      "evidence_status": "discovered",
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API"
+      ]
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "url": "https://www.blender.org/",
+      "docs": "https://docs.blender.org/api/current/",
+      "category": "3d-dcc-and-rendering",
+      "capabilities": [
+        "modeling",
+        "rigging",
+        "animation",
+        "simulation",
+        "geometry-nodes",
+        "compositing",
+        "motion-tracking",
+        "video-sequencing",
+        "python-automation",
+        "gpu-shaders"
+      ],
+      "license": "GPL-3.0-or-later (individual files may differ; inspect add-ons and bundled assets)",
+      "cost": "free-and-open-source; optional services/assets may cost",
+      "api_required": "no",
+      "hardware": "GPU and RAM requirements depend on scene, renderer and resolution; benchmark target hardware",
+      "integration": "headless CLI plus bpy Python scripting; render to image sequences/video and import into compositor",
+      "evidence_status": "partially_verified",
+      "sources": [
+        "https://docs.blender.org/api/current/",
+        "https://projects.blender.org/blender/blender"
+      ]
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "url": "https://ffmpeg.org/",
+      "docs": "https://ffmpeg.org/documentation.html",
+      "category": "media-processing-and-rendering-pipeline",
+      "capabilities": [
+        "transcoding",
+        "filters",
+        "compositing",
+        "scaling",
+        "color",
+        "audio",
+        "image-sequences",
+        "hardware-encoding"
+      ],
+      "license": "LGPL-2.1-or-later by default; optional GPL components/build flags can change resulting license; nonfree builds have additional restrictions",
+      "cost": "free-and-open-source; codec patent obligations may apply depending on codec/use/jurisdiction",
+      "api_required": "no",
+      "hardware": "CPU or supported hardware acceleration depending on build and codec",
+      "integration": "CLI subprocess or libav libraries; inspect exact binary build configuration before redistribution",
+      "evidence_status": "partially_verified",
+      "sources": [
+        "https://ffmpeg.org/legal.html",
+        "https://ffmpeg.org/documentation.html"
+      ]
+    },
+    {
+      "id": "opencv",
+      "name": "OpenCV",
+      "url": "https://opencv.org/",
+      "docs": "https://docs.opencv.org/",
+      "category": "computer-vision-and-image-processing",
+      "capabilities": [
+        "video-frame-processing",
+        "tracking",
+        "optical-flow",
+        "segmentation",
+        "image-filters",
+        "camera-calibration",
+        "feature-detection"
+      ],
+      "license": "Apache-2.0 for current main repository; audit 3rd-party modules and bundled codec/build dependencies",
+      "cost": "free-and-open-source",
+      "api_required": "no",
+      "hardware": "CPU baseline; optional acceleration depends on build, backend and device",
+      "integration": "Python or C++ library; use FFmpeg or image sequences for media ingest/export",
+      "evidence_status": "partially_verified",
+      "sources": [
+        "https://github.com/opencv/opencv",
+        "https://docs.opencv.org/"
+      ]
+    }
   ]
 }
