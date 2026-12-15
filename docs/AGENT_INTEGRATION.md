@@ -6,7 +6,7 @@ This repository is designed to be used as an agent's capability library, not onl
 
 1. Clone the repository into the agent's workspace.
 2. Confirm the agent can read the root `AGENTS.md`.
-3. For Codex, the included `.agents/skills/motion-vfx-video-producer/SKILL.md` is a repository-level Agent Skill. Confirm the host's current skill discovery behavior.
+3. The included `.agents/skills/motion-vfx-video-producer/SKILL.md` is discoverable by Codex, OpenCode and Gemini CLI through their documented `.agents/skills` support. GitHub Copilot also documents `.agents/skills` as a supported project location. Confirm the host's current version, workspace trust and skill permissions.
 4. For other agents, use their official project-level skill directory or paste/import the skill folder through their supported mechanism. Do not assume a shared format automatically activates in every host.
 5. Keep the repository's scripts and catalogs together; the preparation command expects the repository-relative catalog paths.
 
