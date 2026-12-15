@@ -16,7 +16,7 @@ def main():
     parser.add_argument("--budget", choices=("any", "free_only"), default="any")
     parser.add_argument("--local-only", action="store_true")
     parser.add_argument("--limit", type=int, default=8)
-    parser.add_argument("--agent", choices=("codex", "claude", "copilot"))
+    parser.add_argument("--agent", choices=("codex", "claude", "copilot", "opencode", "gemini"))
     parser.add_argument("--bundle", action="append", default=[], help="Acquired skill review bundle; repeatable")
     parser.add_argument("--no-probe", action="store_true")
     parser.add_argument("--output", type=Path, help="Write combined JSON report")
