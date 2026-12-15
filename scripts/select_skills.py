@@ -109,7 +109,8 @@ def assess(record, kind, requirements, brief, budget, local_only):
     if budget == "free_only":
         if any(word in cost_text for word in ("paid", "subscription", "pro", "hosted", "unknown", "incur charges")):
             return None
-    if local_only and any(word in (cost_text + " " + api_text) for word in ("hosted", "cloud", "api key", "required", "unknown")):
+    api_is_explicitly_required = bool(re.search(r"\b(required|mandatory)\b", api_text)) and not bool(re.search(r"\bno\b.{0,40}\b(api|key|account|credential)", api_text))
+    if local_only and (api_is_explicitly_required or "unknown" in api_text or any(word in cost_text for word in ("hosted-only", "cloud-only"))):
         return None
     fit = min(30, round(30 * len(matched) / max(1, len(requirements))))
     evidence_score = {"verified": 15, "partially_verified": 10, "discovered": 3}.get(evidence, 0)
