@@ -45,7 +45,7 @@ Install is an explicit filesystem operation. It requires both review attestation
 
     python scripts/acquire_skills.py install --bundle .skill-review/my-skill --agent codex --scope project --workspace . --license-reviewed --security-reviewed --apply
 
-For user scope, use --scope user. Existing skill folders are never overwritten. The installer verifies every recorded hash, rejects unmanifested files, copies only the skill payload and strips executable permission bits. It does not run scripts.
+For user scope, use --scope user. Existing skill folders are never overwritten. The installer verifies recorded file sizes and SHA-256 hashes, rejects unmanifested files and symlinks, refuses symlinked adapter parent directories, copies only the skill payload and strips executable permission bits. It does not run scripts.
 
 ## Interchange format and adapters
 
