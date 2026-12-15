@@ -6,34 +6,35 @@ This repository is a capability and skill source library for motion graphics, VF
 When a user asks you to create or edit a video, do not ask them to name tools or skills. Automatically analyze the brief and select the smallest suitable set of capabilities from this repository.
 
 1. Read `docs/AGENT_AUTOPILOT.md` and `docs/AGENT_SELECTION.md`.
-2. Run the local selector from the repository root:
+2. Run the local selector:
    ```bash
    python scripts/select_skills.py --brief "<the user's complete video brief>"
    ```
-3. Add `--budget free_only` and/or `--local-only` for explicit user constraints. Repeat `--tag <capability>` if the brief requires a capability the rule-based inference missed.
-4. Review the JSON candidate list, score breakdown, `coverage.gaps`, alternatives and risks. The selector is a first-pass ranker, not an authority.
-5. Read the actual upstream skill instructions and component manifests. A catalog entry is a pointer, not the skill's full instructions.
-6. Check evidence status, source revision, license, cost, API/account requirements, operating system, hardware, runtime and active-agent format compatibility.
-7. Select skills per shot/task/effect, resolve dependencies, avoid redundant or conflicting tools, and provide fallbacks.
-8. Install or execute only what is necessary and permitted. Never run untrusted scripts blindly or expose credentials. Ask before paid services, destructive changes or transmitting private assets.
+3. Add `--budget free_only` and/or `--local-only` for explicit constraints. Repeat `--tag <capability>` if inference missed a requirement.
+4. Review scores, `coverage.gaps`, alternatives and risks.
+5. For a selected external skill, use [the acquisition workflow](docs/ACQUISITION_AND_ADAPTERS.md): fetch to an untrusted review bundle, inspect source and license, then install only after explicit review.
+6. Check OS, hardware, runtime, dependencies, API/account requirements, costs and active-agent compatibility.
+7. Select skills per shot/task/effect, resolve dependencies, avoid redundant/conflicting tools, and provide fallbacks.
+8. Never run untrusted scripts blindly or expose credentials. Ask before paid services, destructive changes or transmitting private assets.
 9. Build a short proof of concept, render, inspect output and iterate before full production.
 10. Report selected skills/tools, why each was selected, prerequisites, costs, limitations, unverified assumptions and QA results.
 
-## Validate the selector
-
-Run:
+## Validate
 ```bash
-python -m unittest discover -s tests -v
 python scripts/validate_catalog.py
+python -m unittest discover -s tests -v
+python -m py_compile scripts/*.py
 ```
 
 ## Important
-- The selector is offline and advisory. It does not crawl, fetch, install or execute external code.
-- Never claim that a skill is installed merely because it is listed here.
+- The selector is offline and advisory. It does not fetch or install external code.
+- The acquisition CLI supports public GitHub skill folders and three documented local agent directory layouts. It does not support private repositories or install dependencies.
+- Fetching creates an untrusted bundle. No downloaded scripts are executed.
+- Installation requires explicit `--license-reviewed --security-reviewed --apply` flags and refuses unknown license evidence.
+- Never claim a skill is installed merely because it is listed in the catalog.
 - Never treat `discovered` or `partially_verified` as fully verified.
-- Do not assume every skill works with every agent. Adapt instructions to the active agent and runtime.
+- Do not assume every skill works with every agent. A shared file format does not guarantee tool/runtime compatibility.
 - Unknown cost/API/license data must not pass strict free-only/local-only filters.
-- If repository information is missing, research the canonical upstream source and record uncertainty rather than inventing facts.
 - Preserve user constraints such as style, duration, resolution, deadline, budget, privacy and local-only requirements.
 
-This file is a portable instruction entry point; individual agents may require an adapter or explicit repository import. See [selector usage](docs/SELECTOR_USAGE.md) and [autopilot workflow](docs/AGENT_AUTOPILOT.md).
+See [selector usage](docs/SELECTOR_USAGE.md), [acquisition and adapters](docs/ACQUISITION_AND_ADAPTERS.md), and [autopilot workflow](docs/AGENT_AUTOPILOT.md).
