@@ -20,6 +20,15 @@ Initialized: 2026-12-15.
 - WebGL/WebGPU: candidate records exist; browser/device compatibility matrix still needed.
 - Community skill repositories: detailed audits pending.
 
+## Implementation examples added
+- Added runnable starter examples for Blender, Three.js, FFmpeg, OpenCV and GSAP under `examples/`.
+- Blender script creates a procedural orbital scene and renders a PNG preview through background mode.
+- Three.js example creates an animated procedural particle field.
+- FFmpeg example scales, pads, grades and fades in video/audio; output codec availability depends on the installed build.
+- OpenCV example decodes frames, applies Canny edge detection and writes an MP4 preview; writer codec availability is environment-dependent.
+- GSAP example demonstrates a replayable browser timeline.
+- Static source review only. No Blender render, browser execution, FFmpeg transcode or OpenCV encode was run in this environment. Runtime status remains not_run.
+
 ## Next work
 - Build runnable proof-of-concept examples for Blender headless rendering, OpenCV frame transforms, FFmpeg filter graphs and Three.js procedural scenes.
 - Inspect GSAP current license and plugin terms.
