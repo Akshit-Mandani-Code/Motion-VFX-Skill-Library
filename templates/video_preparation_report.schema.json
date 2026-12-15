@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Motion & VFX Video Preparation Report",
+  "type": "object",
+  "required": ["schema_version", "selection", "prerequisites"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "selection": {"$ref": "selection_report.schema.json"},
+    "prerequisites": {
+      "type": "object",
+      "required": ["schema_version", "environment", "agent_target", "selected_prerequisites", "summary", "missing_prerequisites", "manual_checks_required", "unknown_prerequisites", "safety"],
+      "properties": {
+        "schema_version": {"type": "string"},
+        "environment": {"type": "object"},
+        "agent_target": {"type": "string"},
+        "selected_prerequisites": {"type": "array"},
+        "acquired_skill_bundles": {"type": "array"},
+        "summary": {"type": "object"},
+        "missing_prerequisites": {"type": "array"},
+        "manual_checks_required": {"type": "array"},
+        "unknown_prerequisites": {"type": "array"},
+        "safety": {"type": "object"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
