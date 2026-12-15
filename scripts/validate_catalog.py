@@ -58,14 +58,16 @@ except Exception as exc:
 try:
     skill_dir = ROOT / ".agents/skills/motion-vfx-video-producer"
     skill_file = skill_dir / "SKILL.md"
-    skill_text = skill_file.read_text(encoding="utf-8")
-    if not skill_text.startswith("---\n"):
+    skill_text = skill_file.read_text(encoding="utf-8").lstrip("\ufeff")
+    lines = skill_text.splitlines()
+    if not lines or lines[0].strip() != "---":
         raise ValueError("SKILL.md must start with YAML frontmatter")
-    end = skill_text.find("\n---", 4)
-    if end < 0:
-        raise ValueError("SKILL.md frontmatter closing delimiter is missing")
+    try:
+        closing = lines.index("---", 1)
+    except ValueError as exc:
+        raise ValueError("SKILL.md frontmatter closing delimiter is missing") from exc
     metadata = {}
-    for line in skill_text[4:end].splitlines():
+    for line in lines[1:closing]:
         match = re.match(r"^([A-Za-z][A-Za-z0-9_-]*):\s*(.*?)\s*$", line)
         if match:
             metadata[match.group(1)] = match.group(2).strip().strip("\"'")
