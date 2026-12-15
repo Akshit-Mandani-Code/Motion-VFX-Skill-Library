@@ -8,8 +8,8 @@ import argparse, base64, hashlib, json, os, re, shutil, sys, tempfile, urllib.er
 from pathlib import Path, PurePosixPath
 
 MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES = 100, 1_000_000, 10_000_000
-USER_AGENTS = {"codex": ".agents/skills", "claude": ".claude/skills", "copilot": ".copilot/skills"}
-PROJECT_AGENTS = {"codex": ".agents/skills", "claude": ".claude/skills", "copilot": ".github/skills"}
+USER_AGENTS = {"codex": ".agents/skills", "claude": ".claude/skills", "copilot": ".copilot/skills", "opencode": ".agents/skills", "gemini": ".agents/skills"}
+PROJECT_AGENTS = {"codex": ".agents/skills", "claude": ".claude/skills", "copilot": ".github/skills", "opencode": ".agents/skills", "gemini": ".agents/skills"}
 ALLOWED_TOP_LEVEL = {"SKILL.md", "scripts", "references", "assets", "LICENSE", "LICENSE.txt", "LICENSE.md", "NOTICE", "UPSTREAM_LICENSE.txt"}
 
 class AcquisitionError(Exception):
