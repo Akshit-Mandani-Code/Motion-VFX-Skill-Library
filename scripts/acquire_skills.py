@@ -190,7 +190,8 @@ def verify_bundle(bundle):
         if path.is_symlink() or not path.is_file(): raise AcquisitionError(f"Missing or unsafe bundle file: {rel}")
         data = path.read_bytes()
         total += len(data)
-        if len(data) > MAX_FILE_BYTES or sha256(data) != record.get("sha256"): raise AcquisitionError(f"Hash/size verification failed: {rel}")
+        if len(data) > MAX_FILE_BYTES or len(data) != record.get("size") or sha256(data) != record.get("sha256"):
+            raise AcquisitionError(f"Hash/size verification failed: {rel}")
     if total > MAX_TOTAL_BYTES: raise AcquisitionError("Bundle exceeds total size limit.")
     all_entries = list(skill_root.rglob("*"))
     if any(p.is_symlink() for p in all_entries):
@@ -214,8 +215,21 @@ def install_skill(args):
         base, rel = Path(args.home).expanduser().resolve(), USER_AGENTS[args.agent]
         if not base.is_dir(): raise AcquisitionError("Home directory must already exist and be a directory.")
     destination = base / rel / manifest["skill_name"]
-    if destination.exists(): raise AcquisitionError(f"Skill already exists at {destination}; no overwrite is supported.")
+    if destination.exists() or destination.is_symlink():
+        raise AcquisitionError(f"Skill already exists at {destination}; no overwrite is supported.")
+    # Refuse pre-existing symlinked adapter directories so an install cannot be
+    # redirected outside the selected workspace/home by a linked parent path.
+    cursor = base
+    for part in PurePosixPath(rel).parts:
+        cursor = cursor / part
+        if cursor.is_symlink():
+            raise AcquisitionError(f"Agent adapter path contains a symbolic link: {cursor}")
     destination.parent.mkdir(parents=True, exist_ok=True)
+    cursor = base
+    for part in PurePosixPath(rel).parts:
+        cursor = cursor / part
+        if cursor.is_symlink():
+            raise AcquisitionError(f"Agent adapter path contains a symbolic link: {cursor}")
     staging = Path(tempfile.mkdtemp(prefix=".skill-install-", dir=str(destination.parent)))
     try:
         staged_skill = staging / manifest["skill_name"]
