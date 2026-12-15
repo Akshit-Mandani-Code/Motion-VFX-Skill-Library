@@ -4,10 +4,21 @@ Status distinguishes a link discovered from a source whose primary content has b
 
 | Source | Type | Audit target | Status | Findings |
 |---|---|---|---|---|
-| https://github.com/heygen-com/hyperframes | Official | Core, skills, docs, packages, registry | partially_verified | Root README, LICENSE, skills guide, registry manifest inspected; Apache-2.0; registry currently indexes 456 entries (210 blocks, 238 components, 8 examples). |
-| https://github.com/heygen-com/hyperframes/blob/main/docs/guides/skills.mdx | Official docs | Skill inventory, install/update behavior | partially_verified | Ten published skill names and install/update commands inspected; optional Pro/hosted features noted. |
-| https://github.com/heygen-com/hyperframes/blob/main/registry/registry.json | Official registry | Registry index and item types | partially_verified | Full manifest inspected; 456 names/types indexed in catalog/components.json. Six block manifests individually inspected. |
-| https://github.com/heygen-com/hyperframes/tree/main/skills | Official | Skill files and references | partially_verified | Core skill and registry skill directory structure inspected; full per-skill dependency audit remains. |
+| https://github.com/heygen-com/hyperframes | Official | Core, skills, docs, packages, registry | partially_verified | Root README, LICENSE, skills guide, registry manifest inspected; Apache-2.0; registry indexes 456 entries. |
+| https://github.com/heygen-com/hyperframes/blob/main/docs/guides/skills.mdx | Official docs | Skill inventory, install/update behavior | partially_verified | Ten published skill names and install/update commands inspected. |
+| https://github.com/heygen-com/hyperframes/blob/main/registry/registry.json | Official registry | Registry index and item types | partially_verified | 456 names/types indexed; six representative block manifests inspected. |
+| https://github.com/heygen-com/hyperframes/tree/main/skills | Official | Skill files and references | partially_verified | Core and registry skill directory structure inspected; full per-skill dependency audit remains. |
+| https://docs.blender.org/api/current/ | Official docs | Python automation, data, GPU, scene and render APIs | partially_verified | Current Python API documents bpy and GPU modules; Blender supports broad 3D production pipeline. |
+| https://projects.blender.org/blender/blender | Official source | License and application capabilities | partially_verified | Project repository states GPL-3.0; individual files can have compatible differing licenses. |
+| https://github.com/opencv/opencv | Official source | Image/video processing and license | partially_verified | Current repository states Apache-2.0; audit 3rd-party modules and codec dependencies separately. |
+| https://ffmpeg.org/legal.html | Official legal docs | LGPL/GPL build and redistribution obligations | partially_verified | LGPL-2.1+ default; optional GPL parts can change resulting license; inspect exact build configuration. |
+| https://ffmpeg.org/documentation.html | Official docs | Filters, codecs, media pipeline | discovered | Detailed filter/codec audit pending. |
+| https://github.com/mrdoob/three.js | Official source | WebGL/WebGPU renderer, API, license | partially_verified | Current repository describes WebGL and WebGPU renderers and identifies MIT license. |
+| https://github.com/mrdoob/three.js/blob/dev/LICENSE | Official license | Redistribution | partially_verified | MIT license inspected. |
+| https://threejs.org/docs/ | Official docs | Scene graph, animation, materials, loaders, shaders | discovered | Detailed API audit pending. |
+| https://gsap.com/docs/v3/ | Official docs | Timeline, plugins, licensing | discovered | License/plugin terms require dedicated audit. |
+| https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API | Platform docs | Browser GPU API | discovered | Detailed support and limitations audit pending. |
+| https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API | Platform docs | Browser GPU API/support | discovered | Detailed compatibility audit pending; don't assume universal support. |
 | https://github.com/charlie947/motion-graphics-skills | Community | Skill files, scripts, license | discovered | Individual audit pending. |
 | https://github.com/Jakeschincariol/video-production-skills | Community | Production workflows, dependencies | discovered | Individual audit pending. |
 | https://github.com/saranambiar/hyperframes-video-agent-skills | Community | Agent workflows and QA | discovered | Individual audit pending. |
@@ -17,20 +28,22 @@ Status distinguishes a link discovered from a source whose primary content has b
 | https://github.com/blixvip/skills | Community | Motion pipelines and scripting | discovered | Individual audit pending. |
 | https://github.com/imMamdouhaboammar/motion-graphics-skills | Community | HyperFrames workflows | discovered | Individual audit pending. |
 | https://github.com/securityvisions/motion-graphics-skill | Community | Local production workflow | discovered | Individual audit pending. |
-| https://gsap.com/docs/v3/ | Official docs | Timeline, plugins, licensing | discovered | Detailed audit pending. |
-| https://threejs.org/docs/ | Official docs | 3D rendering and compatibility | discovered | Detailed audit pending. |
-| https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API | Platform docs | Browser GPU API | discovered | Detailed audit pending. |
-| https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API | Platform docs | Browser GPU API/support | discovered | Detailed audit pending. |
-| https://docs.blender.org/ | Official docs | 3D and rendering integration | discovered | Detailed audit pending. |
-| https://ffmpeg.org/documentation.html | Official docs | Media processing and filters | discovered | Detailed audit pending. |
 
 ## HyperFrames registry audit notes
 
 - Registry manifest: `registry/registry.json`.
-- Current index: 456 items: 210 `hyperframes:block`, 238 `hyperframes:component`, 8 `hyperframes:example`.
+- Current index: 456 items: 210 blocks, 238 components, 8 examples.
 - Every indexed name/type is recorded in `catalog/components.json`.
 - Six representative block manifests were individually inspected: `data-chart`, `transitions-3d`, `transitions-dissolve`, `vfx-liquid-glass`, `vfx-shatter`, and `camera-dolly-zoom`.
 - Remaining individual item manifests, implementation files, runtime dependencies, external assets and per-asset licenses have not been audited.
-- The upstream repository LICENSE is Apache-2.0. This does not establish rights to every embedded font, image, video, logo, sound or third-party dependency.
 
-Add findings to individual records with source revision and audit date. A source link alone is not an audit.
+## Ecosystem integration findings
+
+- Blender: Python API provides scene/data access and automation; GPU module exposes shader, buffer, texture and GPU-state APIs. Treat Blender as a separate 3D/render worker, not a browser runtime dependency.
+- OpenCV: useful for frame analysis, tracking, optical flow, segmentation and image transforms; connect through Python/C++ workers and exchange frames with the media pipeline.
+- FFmpeg: strong ingest, filter, transcode and output backbone. Capture exact build configuration and codec/library notices; LGPL/GPL status is build-dependent.
+- Three.js: browser 3D engine with WebGL and WebGPU renderers; suitable for procedural 3D scenes and shader-driven motion.
+- GSAP: timeline/orchestration layer for DOM/SVG/canvas/3D properties; verify current licensing and plugin terms before shipping.
+- WebGL/WebGPU: low-level browser GPU APIs, not turnkey animation libraries. Add browser/device capability checks and fallback rendering.
+
+The repository license of a tool does not license user media, fonts, models, HDRIs, textures, sound effects, stock video or other third-party assets.
