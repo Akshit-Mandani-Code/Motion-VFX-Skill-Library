@@ -1,0 +1,22 @@
+{
+  "examples": [
+    {
+      "name": "Cinematic 3D product promo",
+      "brief": "Create a cinematic 3D product launch film with kinetic typography, particles, dramatic lighting, music and MP4 delivery.",
+      "constraints": {
+        "budget": "any",
+        "local_only": false
+      },
+      "command": "python scripts/select_skills.py --brief \"Create a cinematic 3D product launch film with kinetic typography, particles, dramatic lighting, music and MP4 delivery\""
+    },
+    {
+      "name": "Free and local motion explainer",
+      "brief": "Create a motion graphics explainer with animated charts, captions and color grading.",
+      "constraints": {
+        "budget": "free_only",
+        "local_only": true
+      },
+      "command": "python scripts/select_skills.py --brief \"Create a motion graphics explainer with animated charts, captions and color grading\" --budget free_only --local-only"
+    }
+  ]
+}
