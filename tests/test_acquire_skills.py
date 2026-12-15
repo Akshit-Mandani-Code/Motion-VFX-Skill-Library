@@ -76,5 +76,7 @@ class AcquisitionTests(unittest.TestCase):
         self.assertEqual(acquirer.PROJECT_AGENTS["codex"],".agents/skills")
         self.assertEqual(acquirer.PROJECT_AGENTS["claude"],".claude/skills")
         self.assertEqual(acquirer.PROJECT_AGENTS["copilot"],".github/skills")
+        self.assertEqual(acquirer.PROJECT_AGENTS["opencode"],".agents/skills")
+        self.assertEqual(acquirer.PROJECT_AGENTS["gemini"],".agents/skills")
 
 if __name__ == "__main__": unittest.main()
