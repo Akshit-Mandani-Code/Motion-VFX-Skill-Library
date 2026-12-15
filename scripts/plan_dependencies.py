@@ -87,7 +87,6 @@ def build_report(selection, bundles=None, probe=True, agent=None):
         if not isinstance(cid, str):
             continue
         dep = dep_index.get(cid)
-        tool = tool_index.get(cid, {})
         if dep:
             items.append({"id": cid, "name": dep["name"], "kind": candidate.get("kind"),
                           "checks": [run_check(c, probe) for c in dep.get("checks", [])],
