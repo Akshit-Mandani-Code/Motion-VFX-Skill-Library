@@ -31,7 +31,7 @@ Unknown licensing is blocked. A frontmatter license identifier or repository LIC
 
 ## Stage 3 — Install to an agent
 
-supports five documented local directory mappings. The three VS Code harness mappings are documented in the VS Code Agent Skills reference; OpenCode and Gemini CLI independently document the shared `.agents/skills` alias:
+The installer supports five documented local directory mappings. The three VS Code harness mappings are documented in the VS Code Agent Skills reference; OpenCode and Gemini CLI independently document the shared `.agents/skills` alias:
 
 | Target | Project scope | User scope |
 |---|---|---|
