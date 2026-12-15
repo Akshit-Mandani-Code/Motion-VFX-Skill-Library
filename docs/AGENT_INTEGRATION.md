@@ -28,7 +28,7 @@ Analyse the brief, prepare the skill/tool plan, check prerequisites, build a sho
 - Read-only local checks for curated tools and runtimes.
 - A structured JSON plan for downstream orchestration.
 - Public GitHub skill acquisition into an untrusted review bundle.
-- Installation to the three documented local skill directory layouts after explicit human review.
+- Installation to five documented local skill directory layouts after explicit human review.
 
 ## What remains agent- and environment-dependent
 
