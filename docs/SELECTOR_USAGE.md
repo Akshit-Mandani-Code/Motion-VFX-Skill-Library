@@ -1,6 +1,6 @@
 # Machine-readable skill selector
 
-The repository includes a standard-library Python CLI that ranks catalog records against a natural-language video brief and writes a JSON plan. It is an advisory selector—not an installer, code runner, or guarantee that every returned candidate works in every agent.
+The repository includes a standard-library Python CLI that ranks catalog records against a natural-language video brief and writes a JSON plan. It is an advisory selector—not an installer, code runner, web crawler, or guarantee that every returned candidate works in every agent.
 
 ## Requirements
 
@@ -26,43 +26,49 @@ Constrain selection:
 python scripts/select_skills.py --brief "Create a motion graphics explainer with animated charts" --budget free_only --local-only
 ```
 
-Add explicit capability tags when the natural-language inference needs help:
+Add explicit capability tags when inference needs help:
 
 ```bash
 python scripts/select_skills.py --brief "A short brand film" --tag kinetic-typography --tag compositing
 ```
 
-List of current inferred tags is defined in `RULES` in `scripts/select_skills.py`. Extend it as the taxonomy/catalog grows.
+Run tests:
 
-## How ranking works
+```bash
+python -m unittest discover -s tests -v
+python scripts/validate_catalog.py
+```
 
-1. Infer capability tags from brief phrases and merge explicit `--tag` values.
-2. Match tags against catalog capabilities/tags and cautious name-level matching for registry components.
-3. Apply the requested free-only/local-only filters.
-4. Score matches using capability coverage, compatibility evidence, audit status, license/cost metadata and integration hints.
-5. Return a bounded candidate set per catalog, alternatives, uncovered requirements, risks and a staged execution checklist.
+## Selection behavior
 
-A score is a ranking aid, not a probability or quality guarantee. Catalogs with sparse metadata cannot support precise compatibility claims. Index-only components are explicitly flagged for manifest review. Unknown cost is excluded by `--budget free_only`; unknown API/cloud requirements are excluded by `--local-only`.
+1. Infer capability tags from phrases in the brief and merge explicit `--tag` values.
+2. Match catalog capability/tag metadata. Component names alone are not treated as proof of behavior.
+3. Apply hard filters. `--budget free_only` excludes unknown or potentially paid cost records. `--local-only` excludes unknown API/account requirements and known mandatory API/cloud dependencies.
+4. Rank candidates using capability coverage, evidence status, known license/cost/API metadata, integration hints and explicitly recorded HyperFrames compatibility.
+5. Use a greedy coverage pass to prefer a smaller set that covers more distinct requirements. It does not select multiple records merely because they match the same tag.
+6. Return alternatives, uncovered requirements, risk notes and a staged execution checklist.
+
+The score is a ranking aid, not a probability or quality guarantee. It is based on catalog metadata and does not know the active agent, OS, hardware or runtime unless those details are separately checked by the agent. HyperFrames compatibility is not a universal agent-compatibility claim.
 
 ## Output
 
 The output follows `templates/selection_report.schema.json` and includes:
 
 - `requirements`: inferred and explicit tags;
-- `selected`: ranked skills, tools and components with sources and risk notes;
-- `alternatives`: other candidates;
+- `selected`: a compact candidate set with source, score breakdown, role evidence and risks;
+- `alternatives`: other candidates not selected;
 - `coverage.gaps`: requirements without a selected catalog match;
-- `execution_plan`: human/agent review and proof-of-concept stages;
-- `safety`: `auto_install=false` and `auto_execute=false`.
+- `execution_plan`: review, upstream inspection, proof-of-concept and QA stages;
+- `safety`: explicit `auto_install=false`, `auto_execute=false` and `network_access=false`.
 
 ## Agent integration
 
-An agent should read `AGENTS.md`, run the selector, then inspect the actual upstream skill instructions and component manifests for shortlisted records. It must re-check license, cost, API, hardware, dependencies, provenance and active-agent compatibility before installing or executing anything. Ask the user before paid services, destructive changes, or actions that transmit private assets.
+An agent should read `AGENTS.md`, run the selector, then inspect actual upstream skill instructions and component manifests for shortlisted records. Re-check license, cost, API, hardware, dependencies, provenance and active-agent compatibility before installing or executing anything. Ask the user before paid services, destructive changes, or actions that transmit private assets.
 
-## Current limitations
+## Limitations
 
 - Natural-language inference is rule-based, not an LLM; ambiguous briefs may need explicit tags.
-- Registry component records often contain only names and source pointers. The selector cannot infer their actual behavior until their manifests are audited.
-- It does not crawl the internet, fetch upstream skills, install dependencies, run tools, or verify render quality.
-- The catalogs are finite and not exhaustive; missing capabilities appear in `coverage.gaps`.
+- Many registry component records are name/index-only. Their actual behavior is unknown until manifests are audited.
+- The selector does not crawl the internet, fetch upstream skills, install dependencies, run tools or verify render quality.
+- Catalogs are finite and not exhaustive; missing capabilities appear in `coverage.gaps`.
 - A generic selector cannot make incompatible agent skill formats universally executable; adapters remain future work.
