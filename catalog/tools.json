@@ -16,14 +16,15 @@
         "sequencing",
         "easing"
       ],
-      "license": "verify-current-GSAP-license-and-plugin-terms-before-redistribution",
-      "cost": "core usage and commercial/plugin terms must be checked against current official terms",
+      "license": "GSAP Standard No Charge License (not an OSI-style permissive license); commercial use is permitted, but visual no-code animation-builder products that compete with Webflow's animation-building capabilities are prohibited without prior written consent; review current terms before integration.",
+      "cost": "No charge for permitted use, including commercial projects; restrictions in the Standard License apply.",
       "api_required": "no",
       "hardware": "browser/runtime dependent; no special GPU required for ordinary DOM/SVG animation",
       "integration": "JavaScript package; can sequence DOM, SVG, canvas and Three.js properties",
-      "evidence_status": "discovered",
+      "evidence_status": "partially_verified",
       "sources": [
-        "https://gsap.com/docs/v3/"
+        "https://gsap.com/docs/v3/",
+        "https://gsap.com/standard-license"
       ]
     },
     {
