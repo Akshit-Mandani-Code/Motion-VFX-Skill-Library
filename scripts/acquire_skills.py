@@ -96,9 +96,9 @@ def fetch_skill(args):
         raise AcquisitionError("Private or archived repositories are not supported.")
     if not ref: ref = repo_info.get("default_branch")
     if not ref: raise AcquisitionError("Could not determine repository default branch.")
-    branch = github_json(f"{api}/branches/{urllib.parse.quote(ref, safe='')}")
-    commit_sha = branch.get("commit", {}).get("sha")
-    tree_sha = branch.get("commit", {}).get("commit", {}).get("tree", {}).get("sha")
+    resolved = github_json(f"{api}/commits/{urllib.parse.quote(ref, safe='')}")
+    commit_sha = resolved.get("sha")
+    tree_sha = resolved.get("commit", {}).get("tree", {}).get("sha")
     if not commit_sha or not tree_sha: raise AcquisitionError("Could not resolve source ref to a commit/tree.")
     tree = github_json(f"{api}/git/trees/{tree_sha}?recursive=1")
     if tree.get("truncated"): raise AcquisitionError("GitHub returned a truncated repository tree; use a smaller source repository.")
@@ -118,6 +118,8 @@ def fetch_skill(args):
         if not path.startswith(prefix): continue
         rel = path[len(prefix):]
         if not rel or item.get("type") == "tree": continue
+        if not source_path and PurePosixPath(rel).parts[0] not in ALLOWED_TOP_LEVEL:
+            continue
         if item.get("type") == "commit": raise AcquisitionError(f"Git submodules are not imported: {path}")
         if item.get("mode") == "120000": raise AcquisitionError(f"Symbolic links are not imported: {path}")
         rel = safe_relative_path(rel)
@@ -149,6 +151,8 @@ def fetch_skill(args):
         if source_path and PurePosixPath(source_path).name != skill_name:
             raise AcquisitionError("SKILL.md name must match its source folder name.")
         license_evidence = "frontmatter" if fields.get("license") else "unknown"
+        if not fields.get("license") and any(r["path"] in ("LICENSE", "LICENSE.txt", "LICENSE.md") for r in file_records):
+            license_evidence = "repository_root_license_file"
         if root_license and not any(r["path"].startswith("LICENSE") for r in file_records):
             license_blob = github_json(f"{api}/git/blobs/{root_license['sha']}")
             license_bytes = base64.b64decode(license_blob.get("content", ""), validate=False)
@@ -184,7 +188,10 @@ def verify_bundle(bundle):
         total += len(data)
         if len(data) > MAX_FILE_BYTES or sha256(data) != record.get("sha256"): raise AcquisitionError(f"Hash/size verification failed: {rel}")
     if total > MAX_TOTAL_BYTES: raise AcquisitionError("Bundle exceeds total size limit.")
-    actual = {p.relative_to(skill_root).as_posix() for p in skill_root.rglob("*") if p.is_file()}
+    all_entries = list(skill_root.rglob("*"))
+    if any(p.is_symlink() for p in all_entries):
+        raise AcquisitionError("Bundle contains a symbolic link.")
+    actual = {p.relative_to(skill_root).as_posix() for p in all_entries if p.is_file()}
     if actual != expected: raise AcquisitionError("Bundle contains unmanifested or missing files.")
     fields = parse_skill_md((skill_root / "SKILL.md").read_text(encoding="utf-8"))
     if fields["name"] != manifest.get("skill_name"): raise AcquisitionError("Manifest and SKILL.md skill names do not match.")
