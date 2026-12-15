@@ -46,6 +46,32 @@ class AcquisitionTests(unittest.TestCase):
             with self.assertRaises(acquirer.AcquisitionError):
                 acquirer.verify_bundle(root)
 
+    def test_install_refuses_symlinked_adapter_directory(self):
+        import argparse
+        with tempfile.TemporaryDirectory() as temp:
+            root, skill = Path(temp)/"bundle", Path(temp)/"bundle"/"skill"
+            skill.mkdir(parents=True)
+            data = b"---\\nname: sample-skill\\ndescription: Sample skill for tests.\\nlicense: MIT\\n---\\n# Sample\\n"
+            (skill/"SKILL.md").write_bytes(data)
+            (root/"manifest.json").write_text(json.dumps({
+                "trust":"untrusted_pending_review", "skill_name":"sample-skill",
+                "license_evidence":"frontmatter",
+                "files":[{"path":"SKILL.md","size":len(data),"sha256":acquirer.sha256(data)}]
+            }), encoding="utf-8")
+            workspace, outside = Path(temp)/"workspace", Path(temp)/"outside"
+            workspace.mkdir()
+            outside.mkdir()
+            try:
+                (workspace/".agents").symlink_to(outside, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("Directory symlinks are unavailable on this platform")
+            args = argparse.Namespace(bundle=str(root), license_reviewed=True, security_reviewed=True,
+                apply=True, scope="project", workspace=str(workspace), home=str(Path(temp)),
+                agent="codex")
+            with self.assertRaises(acquirer.AcquisitionError):
+                acquirer.install_skill(args)
+            self.assertFalse((outside/"skills"/"sample-skill").exists())
+
     def test_agent_target_mappings(self):
         self.assertEqual(acquirer.PROJECT_AGENTS["codex"],".agents/skills")
         self.assertEqual(acquirer.PROJECT_AGENTS["claude"],".claude/skills")
