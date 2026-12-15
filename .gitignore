@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+node_modules/
+dist/
+build/
+renders/
+*.mp4
+*.mov
+*.webm
+*.blend1
+.DS_Store
+Thumbs.db
