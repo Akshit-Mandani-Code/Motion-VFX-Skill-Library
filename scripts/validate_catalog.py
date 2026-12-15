@@ -59,16 +59,16 @@ try:
     skill_dir = ROOT / ".agents/skills/motion-vfx-video-producer"
     skill_file = skill_dir / "SKILL.md"
     skill_text = skill_file.read_text(encoding="utf-8")
-    if not skill_text.startswith("---\\n"):
+    if not skill_text.startswith("---\n"):
         raise ValueError("SKILL.md must start with YAML frontmatter")
-    end = skill_text.find("\\n---", 4)
+    end = skill_text.find("\n---", 4)
     if end < 0:
         raise ValueError("SKILL.md frontmatter closing delimiter is missing")
     metadata = {}
     for line in skill_text[4:end].splitlines():
-        match = re.match(r"^([A-Za-z][A-Za-z0-9_-]*):\\s*(.*?)\\s*$", line)
+        match = re.match(r"^([A-Za-z][A-Za-z0-9_-]*):\s*(.*?)\s*$", line)
         if match:
-            metadata[match.group(1)] = match.group(2).strip().strip("\\\"'")
+            metadata[match.group(1)] = match.group(2).strip().strip("\"'")
     if metadata.get("name") != skill_dir.name:
         raise ValueError("skill name must match its directory name")
     description = metadata.get("description", "")
@@ -77,7 +77,6 @@ try:
     print("OK: first-party Agent Skill frontmatter")
 except Exception as exc:
     report_failure("first-party Agent Skill", exc)
-
 try:
     data = json.loads((ROOT / "adapters/agent_adapters.json").read_text(encoding="utf-8"))
     adapters = data.get("adapters") if isinstance(data, dict) else None
