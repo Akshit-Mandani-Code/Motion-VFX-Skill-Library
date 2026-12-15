@@ -60,3 +60,15 @@ The repository license of a tool does not license user media, fonts, models, HDR
 | GSAP timeline and license | https://gsap.com/docs/v3/ and https://gsap.com/standard-license | timeline example added; Standard No Charge License inspected; competitive visual no-code builder restriction recorded |
 
 The example CDN versions are pinned in the HTML import maps/module URLs. Network access is needed when loading the browser examples unless dependencies are vendored locally. The scripts do not bundle third-party assets.
+
+
+## Agent Skills interoperability references
+
+| Source | Type | Audit target | Status | Findings |
+|---|---|---|---|---|
+| https://code.visualstudio.com/docs/agents/reference/agent-skills-reference | Official VS Code docs | Codex, Claude Code and Copilot skill directories and SKILL.md format | inspected | Documents project and personal paths for the three VS Code harnesses. |
+| https://opencode.ai/docs/skills/ | Official OpenCode docs | Skill discovery, precedence and permission behavior | inspected | Documents `.agents/skills` as a supported source and skill permission controls. |
+| https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/using-agent-skills.md | Official Gemini CLI docs | Workspace/user discovery and skill activation | inspected | Documents `.agents/skills` as workspace/user alias and explicit in-session activation/consent. |
+| https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills | Official GitHub docs | Copilot skill locations and import | inspected | Documents project skill directories and personal locations; exact behavior depends on Copilot surface. |
+
+The adapter matrix records local file-placement support only. It does not imply identical skill activation, permission prompts, tool availability or hosted-product support across all agent surfaces.
