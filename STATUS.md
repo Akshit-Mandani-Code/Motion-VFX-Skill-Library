@@ -2,60 +2,52 @@
 
 Initialized: 2026-12-15.
 
-## Research completed
+## Delivered capabilities
+
+### Research catalog
 - Inspected official HyperFrames README, skills guide, repository LICENSE and live registry manifest.
 - Indexed all 456 registry entries: 210 blocks, 238 components and 8 examples.
-- Individually inspected six representative HyperFrames block manifests.
+- Individually inspected six representative HyperFrames block manifests; the rest remain index-only unless explicitly noted.
 - Recorded ten published HyperFrames skill names and install/update behavior.
-- Added an ecosystem tool catalog covering Blender, OpenCV, FFmpeg, Three.js, GSAP, WebGL and WebGPU.
-- Recorded primary-source license and integration caveats where inspected.
+- Added tool records for Blender, OpenCV, FFmpeg, Three.js, GSAP, WebGL and WebGPU, including known license/cost/integration caveats.
+- Added source register, taxonomy, architecture, research methodology and third-party notices.
 
-## Current evidence
+### Automatic selection
+- `scripts/select_skills.py` infers capability tags from a brief, applies conservative free-only/local-only filters, ranks catalog records and selects a compact capability-covering set.
+- Reports alternatives, evidence, risks and uncovered capability gaps.
+- Rule-based and offline; advisory, not an LLM or an exhaustive web crawler.
+
+### One-command preparation and dependency checks
+- `scripts/prepare_video.py` combines selection and prerequisite reporting into one JSON output.
+- `scripts/plan_dependencies.py` checks a curated set of local prerequisites using fixed read-only executable version checks and Python module discovery.
+- Records OS, architecture, Python, CPU count and memory where available; reports missing tools, manual browser/GPU checks and unknown prerequisites.
+- `catalog/dependencies.json` defines the probe allowlist and informational install guidance.
+- Does not install packages, invoke a shell, read credentials, access the network or execute skill code.
+
+### Skill acquisition and local adapters
+- `scripts/acquire_skills.py` fetches public GitHub skill folders, resolves refs to commits, applies bounded/path-safe file selection, validates basic Agent Skills frontmatter, records hashes and creates untrusted review bundles.
+- Local install adapters are provided for Codex, Claude Code and GitHub Copilot project/user skill directories, as recorded in `adapters/agent_adapters.json`.
+- Installation verifies hashes, rejects unmanifested files, refuses overwrite, strips executable permission bits and requires explicit license/security review flags plus `--apply`.
+- Does not support private GitHub repos, arbitrary hosts, package installation, MCP setup or remote hosted-agent installation.
+- Adapter claims are limited to the documented local skill directories; they do not imply that every feature of each host is compatible.
+
+### Examples and CI
+- Starter examples exist for Blender, Three.js, FFmpeg, OpenCV and GSAP. Static review only; no successful runtime render/browser execution is claimed.
+- GitHub Actions validates catalogs, runs unit tests and compiles Python scripts on pushes and pull requests.
+
+## Evidence and limitations
 - HyperFrames: registry index complete; six individual block manifests inspected.
-- Blender: Python API and project license/capabilities inspected; practical script and render test pending.
-- OpenCV: upstream repository/license inspected; module and codec dependency audit pending.
-- FFmpeg: official license guidance inspected; binary/build configuration and codec audit pending.
-- Three.js: upstream README and MIT license inspected; WebGPU/WebGL examples and addon audit pending.
-- GSAP: official Standard No Charge License inspected; commercial use is permitted subject to restrictions, including a restriction on competing visual no-code animation builders. The browser example pins GSAP 3.15.1.
-- WebGL/WebGPU: candidate records exist; browser/device compatibility matrix still needed.
-- Community skill repositories: detailed audits pending.
+- Blender/OpenCV/FFmpeg/Three.js/GSAP: primary documentation/source reviewed to varying degrees; exact installed binary builds, package versions, codecs, plugins and runtime behavior remain environment-specific.
+- WebGL/WebGPU: actual browser/device support requires manual verification.
+- Community skill repositories: detailed per-skill security/license/dependency audits remain pending.
+- Human review is required for legal licensing, malicious instructions, credentials, external assets and production fitness. This is not a malware scanner or legal opinion.
+- The library is not exhaustive and cannot guarantee professional output. Agents must run a proof of concept and inspect the final render.
 
-## Implementation examples
-- Added starter examples for Blender, Three.js, FFmpeg, OpenCV and GSAP under `examples/`.
-- Static source review only; no matching runtime execution has been recorded.
+## Validation history
+- GitHub Actions run #7 (commit `e41b515`, 2026-12-15) completed successfully before the dependency-planning additions.
+- A new CI run is required to validate the current commit. Do not treat the earlier green run as validation of later changes.
 
-## Automatic selector
-- Added `scripts/select_skills.py`, a standard-library CLI that infers capability tags, applies conservative free-only/local-only filters, ranks records and uses greedy coverage selection.
-- Added selection JSON schema, usage guide, sample briefs and unit tests.
-- Selector is advisory/offline and never fetches, installs or executes external code.
+## Practical completion boundary
+The reusable repository toolkit is implemented: catalog → automatic selection → read-only prerequisite report → quarantined skill acquisition → reviewed local installation → production/QA instructions.
 
-## Acquisition and agent adapters
-- Added `scripts/acquire_skills.py` with public GitHub source resolution, commit pinning, bounded file acquisition, path/symlink/submodule rejection, Agent Skills frontmatter validation, SHA-256 manifests and untrusted quarantine bundles.
-- Added local installer adapters for Codex, Claude Code and GitHub Copilot project/user skill directories, based on the VS Code Agent Skills reference.
-- Installer verifies bundle hashes, rejects unmanifested files, refuses overwrite, strips executable bits and never runs downloaded scripts.
-- Installation requires explicit license/security review attestations and `--apply`; unknown license evidence is blocked.
-- Added acquisition tests, adapter matrix, documentation and GitHub Actions validation workflow.
-- Security review remains a human/operator responsibility. This is not a malware scanner, legal license determination, dependency installer or remote hosted-agent integration.
-
-## Validation status
-- GitHub commits and file writes succeeded.
-- GitHub Actions workflow was added to run catalog validation, unit tests and Python compilation on pushes/PRs.
-- Runtime/CI results are pending; do not describe tests as passed until a workflow run reports success.
-
-## Next work
-- Confirm GitHub Actions passes and fix any failures.
-- Add adapters only after verifying each product's official discovery behavior.
-- Add signed provenance and optional pinned-commit updates.
-- Add safe dependency reporting and reviewable SBOM output.
-- Audit individual community skills, their dependencies, permissions, licenses and install commands.
-- Execute implementation examples in matching environments and record versions, logs, outputs and failures.
-- Review fonts, media, logos, models, HDRIs, textures and third-party assets individually.
-
-## Evidence labels
-- `verified`: primary source inspected; recorded claims confirmed.
-- `partially_verified`: source inspected; some fields unknown.
-- `discovered`: candidate source; detailed audit pending.
-- `planned`: proposed work, not an existing capability.
-- `deprecated`: upstream marks it deprecated or unmaintained.
-
-Do not promote an entry to verified without source revision and audit date.
+Future catalog expansion, per-community-skill audits, additional agent adapters, real rendering benchmarks and GPU/browser matrices are ongoing maintenance/research—not missing core workflow stages.
