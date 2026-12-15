@@ -13,7 +13,7 @@ if [ ! -f "$INPUT" ]; then
   exit 1
 fi
 ffmpeg -hide_banner -y -i "$INPUT" \
-  -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,eq=contrast=1.04:saturation=1.08,fade=t=in:st=0:d=0.6,fade=t=out:st=4:d=0.6" \
-  -af "afade=t=in:st=0:d=0.25,afade=t=out:st=4:d=0.5" \
+  -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,eq=contrast=1.04:saturation=1.08,fade=t=in:st=0:d=0.6" \
+  -af "afade=t=in:st=0:d=0.25" \
   -c:v libx264 -pix_fmt yuv420p -crf 20 -preset medium \
   -c:a aac -b:a 192k -movflags +faststart "$OUTPUT"
